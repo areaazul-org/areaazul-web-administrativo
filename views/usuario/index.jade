@@ -1,0 +1,83 @@
+extends ../layout
+
+		
+		
+block optionuser
+	div#corpooptionuser
+		div#filhooptionuser
+			a(href="/")
+				img(src= "../images/icons/back.png" id="imgoptionuser")
+
+block content
+	table#tabelatitulopagina
+		tr
+			td
+				table
+					tr
+						td &nbsp;
+					tr
+						td
+							label#tituloPagina Dados de Usuário
+					tr
+						td &nbsp;
+
+	div
+	form(action="/cadastrar" method="post" align="center")
+		fieldset(id="first")
+			table
+
+				tr
+					td
+						label#textoFormulario CPF
+					td
+						label#textoFormulario Dt. Nasc.
+					td
+						label#textoFormulario Nº Celular
+				tr
+					td
+						input(id="cpf" name="cpf" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 84px;")
+					td
+						input(id="data_nascimento" name="data_nascimento" type="text" maxlength="14" size="1" style="background-color:  #e2e9ee; width: 60px;")
+					td
+						input(id="telefone" name="telefone" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 80px;")
+				tr
+					td(colspan="3")
+						label#textoFormulario Nome completo
+				tr
+					td(colspan="3")
+						input(id="nome" name="nome" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
+				tr
+					td(colspan="3")
+						label#textoFormulario Email
+				tr
+					td(colspan="3")
+						input(id="email" name="email" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
+				tr
+					td
+						label#textoFormulario Sexo
+			
+					td
+						input(id="sexoMasculino" type="radio", name="sexo", value="Masculino")
+						label#textoFormulario Masculino
+						
+					td
+						input(id="sexoFeminino" type="radio", name="sexo", value="Feminino")
+						label#textoFormulario Feminino
+						
+					
+				tr
+
+					td(colspan="3")
+						input(type="checkbox")
+						label#textoFormulario  Aceito os
+						a(href="#" id="textoFormulario" title="Termos de Serviço" target="_blank") Termos de Serviço
+				tr
+					td &nbsp;
+				tr
+					td &nbsp;
+				
+					td
+						input(type="submit" id="buttonSave" name="buttonSave" value="Salvar")
+						a(href='/listar' title="Listar") Listar
+					td &nbsp;
+						
