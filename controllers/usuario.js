@@ -21,11 +21,11 @@ module.exports = function(app) {
                 },
                 function(result) {
                     console.log("Cadastrado com sucesso!!!");
-                    res.redirect('/usuario');
+                    res.redirect('/usuario/index');
                 },
                 function(result) {
                     console.log("Erro ao salvar!!!");
-                    res.redirect('/usuario');
+                    res.redirect('/usuario/index');
                 })
 
           },   
@@ -37,7 +37,6 @@ module.exports = function(app) {
                 return result;
              })
             },
-
         alterar: function(req, res){
             console.log(req);
         
@@ -50,9 +49,7 @@ module.exports = function(app) {
             })
 
         },
-
         editar: function(req, res){
-
             Usuario.editar({
                     id_usuario: req.params.id_usuario,
                     nome: req.body.nome,
@@ -67,27 +64,24 @@ module.exports = function(app) {
                 },
                 function(result) {
                     console.log("Alterado com sucesso!!!");
-                    res.redirect('/listar');
+                    res.redirect('/usuario/listar');
                 },
                 function(result) {
                     console.log("Erro ao alterar!!!");
-                    res.redirect('/formEditar/:idusuario');
+                    res.redirect('/formEditar/:id_usuario');
                 })
         },
-
         desativar: function(req, res){
-
             Usuario.desativar({id_usuario: req.params.id_usuario},
                 function(result) {
                     console.log("Desativado com sucesso!!!");
-                    res.redirect('/listar');
+                    res.redirect('/usuario/listar');
                 },
                 function(result) {
                     console.log("Erro ao desativar!!!");
-                    res.redirect('/listar');
+                    res.redirect('/usuario/listar');
                 })
         }
 }
-
 return usuarioController;
 }

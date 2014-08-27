@@ -16,11 +16,12 @@ block content
       tbody
       each valor, i in lista
         tr
-          td #{valor.attributes.id_usuario}
-          td #{valor.attributes.login}
-          td #{valor.attributes.nome}
-          td #{valor.attributes.telefone}
-          td
-           a(href='/formEditar/#{valor.attributes.id_usuario}', title="Editar") Editar 
-          td 
-           a(href='/desativar/#{valor.attributes.id_usuario}', title="Desativar") Desativar
+          if(valor.attributes.ativo == true)
+            td #{valor.attributes.id_usuario}
+            td #{valor.attributes.login}
+            td #{valor.attributes.nome}
+            td #{valor.attributes.telefone}
+            td
+             a(href='/usuario/formEditar/#{valor.attributes.id_usuario}', title="Editar") Editar 
+            td
+             a(href='/usuario/desativar/#{valor.attributes.id_usuario}', title="Desativar") Desativar

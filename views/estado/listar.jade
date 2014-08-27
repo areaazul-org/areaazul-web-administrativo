@@ -1,0 +1,26 @@
+extends ../layout
+
+block content
+  h3 ESTADOS
+  br 
+
+  table(class="table well")
+    thead
+      tr
+        th(width="45px")  ID
+        th(width="220px") Nome
+        th(width="45px") UF
+        th(width="65px") &nbsp;
+        th(width="55px") &nbsp;
+      tbody
+      each valor, i in lista
+        if(valor.attributes.ativo == true)
+          tr
+            td #{valor.attributes.id_estado}
+            td #{valor.attributes.nome}
+            td #{valor.attributes.uf}
+            td
+             a(href='/estado/formEditar/#{valor.attributes.id_estado}', title="Editar") Editar 
+            td
+             a(href='/estado/desativar/#{valor.attributes.id_estado}', title="Desativar") Desativar
+
