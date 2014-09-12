@@ -1,0 +1,28 @@
+extends ../layout
+extends ../layout
+
+block content
+  h3 VEICULOS
+  br 
+
+  table(class="table well")
+    thead
+      tr
+        th(width="25px") ID
+        th(width="200px") Estado
+        th(width="150px") Placa
+        th(width="150px")  Ano modelo
+        th(width="45px") &nbsp;
+        th(width="45px") &nbsp;
+      tbody
+      each valor, i in lista
+        tr
+          if(valor.attributes.ativo == true)
+            td #{valor.attributes.id_veiculo}
+            td #{valor.attributes.nome}
+            td #{valor.attributes.placa_numero} #{valor.attributes.placa}
+            td #{valor.attributes.ano_modelo}
+            td
+             a(href='/veiculo/formEditar/#{valor.attributes.id_veiculo}', title="Editar") Editar 
+            td
+             a(href='/veiculo/desativar/#{valor.attributes.id_veiculo}', title="Desativar") Desativar

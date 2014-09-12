@@ -4,12 +4,14 @@ module.exports = function(app) {
         Usuario = AreaAzul.models.usuario,
         PessoaFisica = AreaAzul.models.pessoafisica,
         Pessoa = AreaAzul.models.pessoa;
+        app.locals.moment = require('moment');
 
     var usuarioController = {        
         index: function(req, res) {
             res.render('usuario/index');
         },
         inserir: function(req, res) {
+            console.log(req.body.data_nascimento);
             Usuario.cadastrar({
                     nome: req.body.nome,
                     email: req.body.email,

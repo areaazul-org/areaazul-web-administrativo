@@ -1,0 +1,89 @@
+extends ../layout
+
+		
+		
+block optionuser
+	div#corpooptionuser
+		div#filhooptionuser
+			a(href="/")
+				img(src= "../images/icons/back.png" id="imgoptionuser")
+
+block content
+	table#tabelatitulopagina
+		tr
+			td
+				table
+					tr
+						td &nbsp;
+					tr
+						td
+							label#tituloPagina Dados de Veiculo
+					tr
+						td &nbsp;
+
+	div
+	form(action="/veiculo/editar/#{value.id_veiculo}" method="post" align="center")
+		fieldset(id="first")
+			table
+
+				tr
+					td
+						label#textoFormulario Estado
+					td
+						label#textoFormulario Placa.
+					td &nbsp;
+				tr
+					td
+						select(id="estado" name="estado")
+							each valor, i in lista
+								if(valor.attributes.ativo == true)
+									option( selected="true") #{valor.attributes.nome}
+									input(id="id_estado" name="id_estado" type="hidden" maxlength="50" size="1" value="#{valor.attributes.id_estado}")
+					td
+						input(id="placa_numero" name="placa_numero" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 24px;")
+						input(id="placa" name="placa" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 64px;")
+					td &nbsp;
+
+				tr
+					td(colspan="3")
+						label#textoFormulario Marca
+				tr
+					td(colspan="3")
+						input(id="marca" name="marca" type="text" maxlength="50" size="1" value="#{value.marca}" style="background-color:  #e2e9ee; width: 99.5%;")
+				tr
+					td(colspan="3")
+						label#textoFormulario Modelo
+				tr
+					td(colspan="3")
+						input(id="modelo" name="modelo" type="text" maxlength="50" size="1" value="#{value.modelo}" style="background-color:  #e2e9ee; width: 99.5%;")
+				tr
+
+					td
+						label#textoFormulario Ano fabricado
+						
+					td
+						label#textoFormulario Ano modelo
+						
+				tr
+					td 
+						input(id="ano_fabricado" name="ano_fabricado" type="number" maxlength="4" value="#{value.ano_fabricado}" size="1" style="background-color:  #e2e9ee; width: 90px;")
+
+					td 
+						input(id="ano_modelo" name="ano_modelo" type="number" maxlength="4" size="1" value="#{value.ano_modelo}" style="background-color:  #e2e9ee; width: 90px;")
+				tr
+					td 
+						label#textoFormulario  Cor
+
+					td &nbsp;
+				tr
+					td(colspan="3")
+						input(id="cor" name="cor" type="text" maxlength="50" size="1" value="#{value.cor}" style="background-color:  #e2e9ee; width: 99.5%;")
+					td &nbsp;
+
+				tr
+					td &nbsp;
+				
+					td
+						input(type="submit" id="buttonSave" name="buttonSave" value="Salvar")
+
+					td &nbsp;

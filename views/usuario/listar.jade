@@ -7,20 +7,20 @@ block content
   table(class="table well")
     thead
       tr
-        th ID
         th(width="120px") CPF
         th(width="250px") Nome
-        th(width="150px") telefone
+        th(width="150px") Telefone
+        th(width="65px") Dat. Nasc
         th(width="45px") &nbsp;
-        th(width="45px") &nbsp;
+        th(width="65px") &nbsp;
       tbody
       each valor, i in lista
         tr
           if(valor.attributes.ativo == true)
-            td #{valor.attributes.id_usuario}
             td #{valor.attributes.login}
             td #{valor.attributes.nome}
             td #{valor.attributes.telefone}
+            td #{moment(valor.attributes.data_nascimento).format("DD/MM/YYYY")}
             td
              a(href='/usuario/formEditar/#{valor.attributes.id_usuario}', title="Editar") Editar 
             td

@@ -8,6 +8,9 @@ module.exports = function(app){
 		},
 		estado: function(req, res){
 			res.render('menu/menu_estado');
+		},
+		veiculo: function(req, res){
+			res.render('menu/menu_veiculo');
 		}
 
 	}

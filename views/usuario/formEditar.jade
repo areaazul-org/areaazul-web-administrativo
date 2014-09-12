@@ -44,7 +44,8 @@ block content
 					td
 						input(id="cpf" name="cpf" type="text" maxlength="11" size="1" value="#{value.cpf}" style="background-color:  #e2e9ee; width: 84px;")
 					td
-						input(id="data_nascimento" name="data_nascimento" type="text" maxlength="14" value="#{value.data_nascimento}" size="1" style="background-color:  #e2e9ee; width: 60px;")
+						
+						input(id="data_nascimento" name="data_nascimento" type="text" maxlength="14" value=moment(value.data_nascimento).format("DD/MM/YYYY") size="1" style="background-color:  #e2e9ee; width: 60px;")
 					td
 						input(id="telefone" name="telefone" type="text" maxlength="11" size="1" value="#{value.telefone}" style="background-color:  #e2e9ee; width: 80px;")
 				tr

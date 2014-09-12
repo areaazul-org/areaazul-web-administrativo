@@ -6,5 +6,5 @@ module.exports = function(app) {
     app.post('/cadastrar_usuario', usuario.inserir);
     app.get('/usuario/formEditar/:id_usuario', usuario.alterar);
     app.post('/usuario/editar/:id_usuario', usuario.editar);
-    app.get('/usuario/desativar/:id_usuario', usuario.desativar);
+  //  app.get('/usuario/desativar/:id_usuario', usuario.desativar);
 }
