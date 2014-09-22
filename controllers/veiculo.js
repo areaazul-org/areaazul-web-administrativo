@@ -18,7 +18,6 @@ module.exports = function(app) {
         inserir: function(req, res) {
                Veiculo.cadastrar({
                     estado_id: req.body.id_estado,
-                    placa_numero: req.body.placa_numero,
                     placa: req.body.placa,
                     estado: req.body.estado,
                     marca: req.body.marca,
@@ -63,7 +62,6 @@ module.exports = function(app) {
                veiculo.editar({
                     id_veiculo: req.params.id_veiculo,
                     estado_id: req.body.id_estado,
-                    placa_numero: req.body.placa_numero,
                     placa: req.body.placa,
                     estado: req.body.estado,
                     marca: req.body.marca,
