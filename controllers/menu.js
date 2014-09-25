@@ -11,6 +11,9 @@ module.exports = function(app){
 		},
 		veiculo: function(req, res){
 			res.render('menu/menu_veiculo');
+		},
+		revendedor: function(req, res){
+			res.render('menu/menu_revendedor');
 		}
 
 	}
