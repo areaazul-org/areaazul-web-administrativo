@@ -4,4 +4,5 @@ module.exports = function(app){
 	app.get("/usuario", menu.usuario);
 	app.get("/estado", menu.estado);
 	app.get("/veiculo", menu.veiculo);
+	app.get("/revendedor", menu.revendedor);
 }

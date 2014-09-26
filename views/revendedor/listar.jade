@@ -1,0 +1,32 @@
+extends ../layout
+
+block optionuser
+  div#corpooptionuser
+    div#filhooptionuser
+      a(href="/")
+        img(src= "../images/icons/back.png" id="imgoptionuser")
+
+block content
+  table#tabelatitulopagina
+    tr
+      td
+        table
+          tr
+            td &nbsp;
+          tr
+            td
+              label#tituloPagina Lista de revendedores
+  table#tabelatitulopagina
+    tr
+      td
+        table
+          tr
+            td &nbsp;
+          tr
+            td
+              div#menu8
+                ul
+                  li
+                    a(href="/revendedor/listarpf" title="Pessoa Física") Lista pessoa física
+                  li
+                    a(href="/revendedor/listarpj" title="Pessoa Jurídica") Lista pessoa jurídica

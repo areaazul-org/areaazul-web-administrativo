@@ -6,7 +6,9 @@ module.exports = function(app) {
         index: function(req, res) {
             res.render("revendedor/index");
         },
-
+        listar: function(req, res) {
+            res.render("revendedor/listar");
+        },
         pessoafisica: function(req, res) {
             res.render("revendedor/indexpf");
         },
@@ -34,7 +36,110 @@ module.exports = function(app) {
                     res.redirect('/revendedor');
                 })
 
-          }
+          },
+         listarpf: function(req, res){       
+            console.log("Passei aq.");
+           Revendedor.listarpf(
+             function(result){
+                res.render("revendedor/listarpf", {lista: result.models});
+                //console.log(result);
+                return result;
+             })
+            },
+        listarpj: function(req, res){       
+           console.log("Passei aq.");
+           Revendedor.listarpj(
+             function(result){
+                res.render("revendedor/listarpj", {lista: result.models});
+                //console.log(result);
+                return result;
+             })
+            },
+        alterarpj: function(req, res){
+            console.log(req);
+            Revendedor.procurarpj({ id_revendedor: req.params.id_revendedor},
+            function(result){
+                res.render("revendedor/formEditarpj", {value:result.attributes});
+                console.log(result.attributes);
+                return result;
+            })
+        },
+        alterarpf: function(req, res){
+            console.log(req);
+            Revendedor.procurarpf({ id_revendedor: req.params.id_revendedor},
+            function(result){
+                res.render("revendedor/formEditarpf", {value:result.attributes});
+                console.log(result.attributes);
+                return result;
+            })
+        },
+        editarpf: function(req, res){
+            Revendedor.editar({
+                    id_revendedor: req.params.id_revendedor,
+                    nome: req.body.nome,
+                    email: req.body.email,
+                    telefone: req.body.telefone,
+                    cpf: req.body.cpf,
+                    pessoa_id: req.body.pessoa_id,
+                    id_pessoa_fisica: req.body.id_pessoa_fisica,
+                    id_usuario: req.body.id_usuario
+                },
+                function(result) {
+                    console.log("Alterado com sucesso!!!");
+                    res.redirect('/revendedor/listarpf');
+                },
+                function(result) {
+                    console.log("Erro ao alterar!!!");
+                    res.redirect('/formEditarpf/:id_revendedor');
+                })
+        },
+        editarpj: function(req, res){
+            Revendedor.editar({
+                    id_revendedor: req.params.id_revendedor,
+                    nome: req.body.nome,
+                    email: req.body.email,
+                    telefone: req.body.telefone,
+                    cnpj : req.body.cnpj,
+                   // nome_fantasia : req.body.nome,
+                    razao_social : req.body.razao_social,
+                    contato : req.body.contato,
+                    pessoa_id: req.body.pessoa_id,
+                    id_pessoa_juridica: req.body.id_pessoa_juridica,
+                    id_usuario: req.body.id_usuario
+                },
+                function(result) {
+                    console.log("Alterado com sucesso!!!");
+                    res.redirect('/revendedor/listarpj');
+                },
+                function(result) {
+                    console.log("Erro ao alterar!!!");
+                    res.redirect('/formEditarpj/:id_revendedor');
+                })
+        },
+
+       desativarpf: function(req, res){
+            Revendedor.desativarpf({id_revendedor: req.params.id_revendedor},
+                function(result) {
+                    console.log("Desativado com sucesso!!!");
+                    res.redirect('/revendedor/listarpf');
+                },
+                function(result) {
+                    console.log("Erro ao desativar!!!");
+                    res.redirect('/revendedor/listarpf');
+                })
+        },
+
+        desativarpj: function(req, res){
+            Revendedor.desativarpj({id_revendedor: req.params.id_revendedor},
+                function(result) {
+                    console.log("Desativado com sucesso!!!");
+                    res.redirect('/revendedor/listarpj');
+                },
+                function(result) {
+                    console.log("Erro ao desativar!!!");
+                    res.redirect('/revendedor/listarpf');
+                })
+        }
 
     }
     return revendedorController;
