@@ -1,0 +1,27 @@
+extends ../layout
+
+block content
+  h3 Credenciado pessoa fisica
+  br 
+
+  table(class="table well")
+    thead
+      tr
+        th(width="120px") CPF
+        th(width="250px") Nome
+        th(width="150px") Telefone
+        th(width="65px")  Email
+        th(width="45px") &nbsp;
+        th(width="65px") &nbsp;
+      tbody
+      each valor, i in lista
+        tr
+          if(valor.attributes.ativo == true)
+            td #{valor.attributes.cpf}
+            td #{valor.attributes.nome}
+            td #{valor.attributes.telefone}
+            td #{valor.attributes.email}
+            td
+             a(href='/credenciado/formEditarpf/#{valor.attributes.id_credenciado}', title="Editar") Editar 
+            td
+             a(href='/credenciado/desativarpf/#{valor.attributes.id_credenciado}', title="Desativar") Desativar

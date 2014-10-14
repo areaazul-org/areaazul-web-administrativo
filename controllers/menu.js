@@ -14,6 +14,12 @@ module.exports = function(app){
 		},
 		revendedor: function(req, res){
 			res.render('menu/menu_revendedor');
+		},
+		credenciado: function(req, res){
+			res.render('menu/menu_credenciado');
+		},
+		fiscal: function(req, res){
+			res.render('menu/menu_fiscal');
 		}
 
 	}

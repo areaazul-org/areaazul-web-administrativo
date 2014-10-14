@@ -1,7 +1,7 @@
 extends ../layout
 
 block content
-  h3 Revendedores pessoa fisica
+  h3 Revendedor pessoa fisica
   br 
 
   table(class="table well")
@@ -23,5 +23,5 @@ block content
             td #{valor.attributes.email}
             td
              a(href='/revendedor/formEditarpf/#{valor.attributes.id_revendedor}', title="Editar") Editar 
-            td
-             a(href='/revendedor/desativarpf/#{valor.attributes.id_revendedor}', title="Desativar") Desativar
+            td  
+             a(href='/revendedor/desativarpf/#{valor.attributes.id_revendedor', title="Desativar") Desativar
