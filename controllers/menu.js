@@ -20,6 +20,9 @@ module.exports = function(app){
 		},
 		fiscal: function(req, res){
 			res.render('menu/menu_fiscal');
+		},
+		funcionario: function(req, res){
+			res.render('menu/menu_funcionario');
 		}
 
 	}

@@ -22,6 +22,4 @@ block content
             td #{valor.attributes.telefone}
             td #{moment(valor.attributes.data_nascimento).format("DD/MM/YYYY")}
             td
-             a(href='/fiscal/formEditar/#{valor.attributes.id_fiscal}', title="Editar") Editar 
-            td
              a(href='/fiscal/desativar/#{valor.attributes.id_fiscal}', title="Desativar") Desativar
