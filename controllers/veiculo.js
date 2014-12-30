@@ -1,10 +1,8 @@
 module.exports = function(app) {
-
     var AreaAzul = require('areaazul'),
         Veiculo = AreaAzul.models.veiculo;
         estado = AreaAzul.models.estado;
   
-
     var veiculoController = {
         index: function(req, res) {
            var est = new estado.listar(
@@ -16,25 +14,43 @@ module.exports = function(app) {
 
         },
         inserir: function(req, res) {
-               Veiculo.cadastrar({
+            var vehicle = {
                     estado_id: req.body.id_estado,
-                    placa: req.body.placa,
+                    placa: req.body.placa + req.body.number_placa,
                     estado: req.body.estado,
                     marca: req.body.marca,
                     modelo: req.body.modelo,
                     cor: req.body.cor,
                     ano_fabricado: req.body.ano_fabricado,
                     ano_modelo: req.body.ano_modelo
+            }
+         if(Veiculo.validate(vehicle) == true){
+               Veiculo.cadastrar(vehicle,
+                function(result) {
+                    var est = new estado.listar(
+                    function(result){
+                        req.flash('info', 'Veiculo já cadastrado!');
+                        res.render("veiculo/index", {lista: result.models, message: req.flash('info')});
+                        return result;
+                    });
                 },
                 function(result) {
-                    console.log("Erro ao salvar!!!");
-                    res.redirect('/veiculo/index');
-                },
-                function(result) {
-
-                    console.log("Cadastrado com sucesso!!!");
-                    res.redirect('/veiculo/index');
+                    var est = new estado.listar(
+                    function(result){
+                        req.flash('info', 'Salvo com sucesso!');
+                        res.render("veiculo/index", {lista: result.models, message: req.flash('info')});
+                        return result;
+                    });
                 });
+            }else{
+                var est = new estado.listar(
+                    function(result){
+                        req.flash('info','Erro ao salvar!!');
+                        console.log("Campos Obrigatórios devem ser preenchidos!!!");
+                        res.render('veiculo/index', {value:req.body, lista: result.models, message: req.flash('info')});
+                        return result;
+                });
+            }
         },
         listar: function(req, res){
            var veiculo = Veiculo.listar(
@@ -47,14 +63,15 @@ module.exports = function(app) {
         },
         alterar: function(req, res){
             console.log(req.params.id_veiculo);
-            var valores =   new estado.listar(
-                    function(resul){
-                    resul
-                })
-           
             Veiculo.procurar({id_veiculo: req.params.id_veiculo},
-            function(result){
-                res.render("veiculo/formEditar", {value:result.attributes, lista:valores.models});
+            function(resul){
+                   var valores = new estado.listar(
+                    function(result){
+                        console.log("Atributes: "+result.attributes);
+                        res.render("veiculo/formEditar", {value:resul.attributes, lista: result.attributes});
+                    return resul;
+                });
+                
             })
         },
 

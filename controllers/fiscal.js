@@ -11,26 +11,28 @@ module.exports = function(app) {
             res.render('fiscal/index');
         },
         inserir: function(req, res) {
-            console.log(req.body.data_nascimento);
-            Fiscal.cadastrar({
-                    nome: req.body.nome,
-                    email: req.body.email,
-                    telefone: req.body.telefone,
-                    cpf: req.body.cpf,
-                    data_nascimento: req.body.data_nascimento,
-                    rg: req.body.rg,
-                    sexo: req.body.sexo,
-                    nome_usuario: req.body.nome_usuario
-                },
+                var fiscal = {
+                        nome: req.body.nome,
+                        email: req.body.email,
+                        telefone: req.body.telefone,
+                        cpf: req.body.cpf,
+                        data_nascimento: req.body.data_nascimento,
+                        rg: req.body.rg,
+                        sexo: req.body.sexo,
+                        nome_usuario: req.body.nome_usuario
+                }
+
+                Fiscal.cadastrar(fiscal,
                 function(result) {
                     console.log("Cadastrado com sucesso!!!");
-                    res.redirect('/fiscal/index');
+                    req.flash('info', 'Salvo com sucesso!');
+                    res.render('fiscal/index', {message: req.flash('info')});
                 },
                 function(result) {
-                    console.log("Erro ao salvar!!!");
-                    res.redirect('/fiscal/index');
+                    req.flash('info','Erro ao salvar!');
+                    console.log("Campos Obrigatórios devem ser preenchidos!!!");
+                    res.render('fiscal/index', {message: req.flash('info')});
                 })
-
           },   
         listar: function(req, res){       
            var fiscal = Fiscal.listar(

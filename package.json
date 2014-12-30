@@ -15,9 +15,17 @@
         "debug": "~0.7.4",
         "jade": "~1.3.0",
         "pg": "*",
+        "dateutil":"*",
+        "bcrypt": "*",
         "bookshelf": "*",
+        "connect-flash":"*",
+        "passport": "latest",
+        "passport-local": "latest",
         "knex": "0.6.x",
         "moment": "*",
-	"areaazul": "git+ssh://git@bitbucket.org:solutions-inf-br/areaazul.git"
+        "express-session":"*",
+        "express-flash":"*",
+        "express-validator":"*",
+	    "areaazul": "git+ssh://git@bitbucket.org:solutions-inf-br/areaazul.git"
     }
 }

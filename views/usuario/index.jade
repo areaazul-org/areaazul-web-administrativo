@@ -16,23 +16,34 @@ block content
 					tr
 						td &nbsp;
 					tr
-						td
-							label#tituloPagina Dados de Usuário
+						td &nbsp;
+
 					tr
 						td &nbsp;
 
 	div
 	form(action="/cadastrar_usuario" method="post" align="center")
 		fieldset(id="first")
+			label#tituloPagina Dados de Usuário
+			br
+			br
+			center
+			-if(message)
+				label#messages #{message}
+			br
+			br
 			table
 
 				tr
 					td
-						label#textoFormulario CPF
+						label#textoFormulario CPF 
+						label#obrigatorios *
 					td
-						label#textoFormulario Dt. Nasc.
+						label#textoFormulario Dt. Nasc. 
+						label#obrigatorios *
 					td
-						label#textoFormulario Nº Celular
+						label#textoFormulario Nº Celular 
+						label#obrigatorios *
 				tr
 					td
 						input(id="cpf" name="cpf" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 84px;")
@@ -42,19 +53,22 @@ block content
 						input(id="telefone" name="telefone" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 80px;")
 				tr
 					td(colspan="3")
-						label#textoFormulario Nome completo
+						label#textoFormulario Nome completo 
+						label#obrigatorios *
 				tr
 					td(colspan="3")
 						input(id="nome" name="nome" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
 				tr
 					td(colspan="3")
-						label#textoFormulario Email
+						label#textoFormulario Email 
+						label#obrigatorios *
 				tr
 					td(colspan="3")
 						input(id="email" name="email" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
 				tr
 					td
-						label#textoFormulario Sexo
+						label#textoFormulario Sexo 
+						label#obrigatorios *
 			
 					td
 						input(id="sexoMasculino" type="radio", name="sexo", value="Masculino")
@@ -74,9 +88,8 @@ block content
 				tr
 					td &nbsp;
 				tr
-					td &nbsp;
-				
+					td 
+						label#obrigatorios (*) Campos obrigatórios
 					td
 						input(type="submit" id="buttonSave" name="buttonSave" value="Salvar")
-					td &nbsp;
 						

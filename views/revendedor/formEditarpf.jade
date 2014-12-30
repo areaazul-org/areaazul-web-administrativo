@@ -14,13 +14,20 @@ block content
 					tr
 						td &nbsp;
 					tr
-						td
-							label#tituloPagina Cadastro de revendedor Pessoa Física
+						td &nbsp;	
 					tr
 						td &nbsp;
 	div
 		form(action="/revendedor/editarpf/#{value.id_revendedor}"  method="post" align="center")
 			fieldset(id="first")
+				label#tituloPagina Dados de Revendedor
+				br
+				br
+				center
+				-if(message)
+					label#messages #{message}
+				br
+				br
 				table
 					tr
 						td
@@ -31,9 +38,11 @@ block content
 							input(id="id_usuario" name="id_usuario" type="hidden" maxlength="11" size="1" value="#{value.id_usuario}" style="background-color:  #e2e9ee; width: 20px;")
 					tr
 						td
-							label#textoFormulario CPF
+							label#textoFormulario CPF 
+							label#obrigatorios *
 						td
-							label#textoFormulario Nº Celular
+							label#textoFormulario Nº Celular 
+							label#obrigatorios *
 					tr
 						td
 							input(type="text" id="cpf" name="cpf" maxlength="11" size="1" value="#{value.cpf}" style="background-color:  #e2e9ee; width: 85px;")
@@ -41,13 +50,15 @@ block content
 							input(type="text"  id="telefone" name="telefone" maxlength="11" size="1" value="#{value.telefone}" style=" background-color:  #e2e9ee; width: 80px;")
 					tr
 						td(colspan="2")
-							label#textoFormulario Nome Completo
+							label#textoFormulario Nome Completo 
+							label#obrigatorios *
 					tr
 						td(colspan="2")
 							input(type="text"  id="nome" name="nome" maxlength="50" size="1" value="#{value.nome}" style="background-color:  #e2e9ee; width: 99.5%;")
 					tr
 						td(colspan="2")
-							label#textoFormulario E-mail
+							label#textoFormulario E-mail 
+							label#obrigatorios *
 					tr
 						td(colspan="2")
 							input(type="text"  id="email" name="email" maxlength="50" size="1" value="#{value.email}" style="background-color:  #e2e9ee; width: 99.5%;")
@@ -60,5 +71,7 @@ block content
 					tr
 						td &nbsp;
 					tr
+						td 
+							label#obrigatorios (*) Campos obrigatórios
 						td
 							button(id="buttonSave" name="buttonSave") Salvar

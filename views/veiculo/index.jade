@@ -16,21 +16,31 @@ block content
 					tr
 						td &nbsp;
 					tr
-						td
-							label#tituloPagina Dados de Veiculo
+						td &nbsp;
+							
 					tr
 						td &nbsp;
 
 	div
 	form(action="/veiculo/cadastrar_veiculo" method="post" align="center")
 		fieldset(id="first")
+			label#tituloPagina Dados de Veiculo
+			br
+			br
+			center
+			-if(message)
+				label#messages #{message}
+			br
+			br
 			table
 
 				tr
 					td
-						label#textoFormulario Estado
+						label#textoFormulario Estado 
+						label#obrigatorios *
 					td
-						label#textoFormulario Placa.
+						label#textoFormulario Placa 
+						label#obrigatorios *
 					td &nbsp;
 				tr
 					td
@@ -39,29 +49,32 @@ block content
 								if(valor.attributes.ativo == true)
 									option(value="#{valor.attributes.id_estado}" selected="true") #{valor.attributes.nome}
 					td
-						input(id="placa" name="placa" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 74px;")
+						input(id="placa" name="placa" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 34px;")
+						input(id="number_placa" name="number_placa" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 74px;")
 					td &nbsp;
 
 				tr
 					td(colspan="3")
-						label#textoFormulario Marca
+						label#textoFormulario Marca 
+						label#obrigatorios *
 				tr
 					td(colspan="3")
-						input(id="marca" name="marca" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
+						input(id="marca" name="marca" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 95%;")
+				tr5
+					td(colspan="3")
+						label#textoFormulario Modelo 
+						label#obrigatorios *
 				tr
 					td(colspan="3")
-						label#textoFormulario Modelo
-				tr
-					td(colspan="3")
-						input(id="modelo" name="modelo" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
+						input(id="modelo" name="modelo" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 95%;")
 				tr
 
 					td
-						label#textoFormulario Ano fabricado
-						
+						label#textoFormulario Ano fabricado 
+						label#obrigatorios *
 					td
-						label#textoFormulario Ano modelo
-						
+						label#textoFormulario Ano modelo 
+						label#obrigatorios *
 				tr
 					td 
 						input(id="ano_fabricado" name="ano_fabricado" type="text" maxlength="4" size="1" style="background-color:  #e2e9ee; width: 90px;")
@@ -70,18 +83,16 @@ block content
 						input(id="ano_modelo" name="ano_modelo" type="text" maxlength="4" size="1" style="background-color:  #e2e9ee; width: 90px;")
 				tr
 					td 
-						label#textoFormulario  Cor
-
+						label#textoFormulario  Cor 
+						label#obrigatorios *
 					td &nbsp;
 				tr
 					td(colspan="3")
-						input(id="cor" name="cor" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
+						input(id="cor" name="cor" type="text" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 95%;")
 					td &nbsp;
 
 				tr
-					td &nbsp;
-				
+					td 
+						label#obrigatorios (*) Campos obrigatórios
 					td
 						input(type="submit" id="buttonSave" name="buttonSave" value="Salvar")
-
-					td &nbsp;
