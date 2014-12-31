@@ -32,19 +32,6 @@ app.use(expressValidator());
 
 require('./node_modules/areaazul/configuration/autenticacaoLocal')(passport);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Modulos - Modelo - Controler - Rotas
 load('controllers').then('routes').into(app);
 
