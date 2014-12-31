@@ -3,8 +3,8 @@ module.exports = function(app) {
     var routesUtil = require('../routes/utils');
 
     app.get('/usuario/listar', routesUtil.ensureAuthenticated, usuario.listar);
-    app.get("/usuario/index", routesUtil.ensureAuthenticated, usuario.index)
-    app.post('/cadastrar_usuario', routesUtil.ensureAuthenticated, usuario.inserir);
+    app.get("/usuario/index", usuario.index)
+    app.post('/cadastrar_usuario', usuario.inserir);
     app.get('/usuario/formEditar/:id_usuario', routesUtil.ensureAuthenticated, usuario.alterar);
     app.post('/usuario/editar/:id_usuario', routesUtil.ensureAuthenticated, usuario.editar);
     app.get('/usuario/desativar/:id_usuario', routesUtil.ensureAuthenticated, usuario.desativar);
