@@ -114,7 +114,7 @@ module.exports = function(app) {
                 function(result) {
                     req.flash('info','Alterado com sucesso!!!');
                     console.log("Alterado com sucesso!!!");
-                    res.redirect('/cadastro');
+                    res.redirect('/');
                 },
                 function(result) {
                     req.flash('info','Senha antiga está incorreta!!!');
