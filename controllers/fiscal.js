@@ -19,9 +19,10 @@ module.exports = function(app) {
                         data_nascimento: req.body.data_nascimento,
                         rg: req.body.rg,
                         sexo: req.body.sexo,
-                        nome_usuario: req.body.nome_usuario
+                        login: req.body.nome_usuario
                 }
 
+            if(Fiscal.validateFiscal(fiscal) == true){
                 Fiscal.cadastrar(fiscal,
                 function(result) {
                     console.log("Cadastrado com sucesso!!!");
@@ -29,10 +30,18 @@ module.exports = function(app) {
                     res.render('fiscal/index', {message: req.flash('info')});
                 },
                 function(result) {
-                    req.flash('info','Erro ao salvar!');
-                    console.log("Campos Obrigatórios devem ser preenchidos!!!");
+                    req.flash('info','Fiscal já existe!');
+                    console.log("Fiscal já existe!!!");
                     res.render('fiscal/index', {message: req.flash('info')});
                 })
+
+            }else{
+                    req.flash('info','Erro ao salvar!');
+                    console.log("Campos Obrigatórios devem ser preenchidos!!!");
+                     res.render('fiscal/index', {message: req.flash('info')});
+
+            }
+
           },   
         listar: function(req, res){       
            var fiscal = Fiscal.listar(
@@ -51,7 +60,8 @@ module.exports = function(app) {
             })
         },
         editar: function(req, res){
-            Fiscal.editar({
+
+            var fiscal = {
                     id_fiscal: req.params.id_fiscal,
                     nome: req.body.nome,
                     email: req.body.email,
@@ -62,7 +72,9 @@ module.exports = function(app) {
                     sexo: req.body.sexo,
                     pessoa_id: req.body.pessoa_id,
                     id_pessoa_fisica: req.body.id_pessoa_fisica
-                },
+            }
+          if(Fiscal.validateFiscal(fiscal) == true){
+            Fiscal.editar(fiscal,
                 function(result) {
                     console.log("Alterado com sucesso!!!");
                     res.redirect('/fiscal/listar');
@@ -71,6 +83,12 @@ module.exports = function(app) {
                     console.log("Erro ao alterar!!!");
                     res.redirect('/formEditar/:id_fiscal');
                 })
+            }else{
+                    req.flash('info','Erro ao salvar!');
+                    console.log("Campos Obrigatórios devem ser preenchidos!!!");
+                     res.render('fiscal/index', {message: req.flash('info')});
+
+            }
         },
         desativar: function(req, res){
             Fiscal.desativar({id_fiscal: req.params.id_fiscal},

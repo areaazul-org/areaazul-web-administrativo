@@ -17,7 +17,7 @@ module.exports = function(app) {
             res.render("revendedor/indexpj");
         },
         inserir: function(req, res) {
-            Revendedor.cadastrar({
+            var revendedor = {
                     nome: req.body.nome,
                     email: req.body.email,
                     telefone: req.body.telefone,
@@ -26,7 +26,9 @@ module.exports = function(app) {
                    // nome_fantasia : req.body.nome,
                     razao_social : req.body.razao_social,
                     contato : req.body.contato
-                },
+            }
+            
+            Revendedor.cadastrar(revendedor,
                 function(result) {
                     console.log("Cadastrado com sucesso!!!");
                     res.redirect('/revendedor');
@@ -74,7 +76,7 @@ module.exports = function(app) {
             })
         },
         editarpf: function(req, res){
-            Revendedor.editar({
+            var revendedor = {
                     id_revendedor: req.params.id_revendedor,
                     nome: req.body.nome,
                     email: req.body.email,
@@ -83,7 +85,8 @@ module.exports = function(app) {
                     pessoa_id: req.body.pessoa_id,
                     id_pessoa_fisica: req.body.id_pessoa_fisica,
                     id_usuario: req.body.id_usuario
-                },
+            }
+            Revendedor.editar(revendedor,
                 function(result) {
                     console.log("Alterado com sucesso!!!");
                     res.redirect('/revendedor/listarpf');
@@ -94,7 +97,7 @@ module.exports = function(app) {
                 })
         },
         editarpj: function(req, res){
-            Revendedor.editar({
+            var revendedor = {
                     id_revendedor: req.params.id_revendedor,
                     nome: req.body.nome,
                     email: req.body.email,
@@ -106,7 +109,9 @@ module.exports = function(app) {
                     pessoa_id: req.body.pessoa_id,
                     id_pessoa_juridica: req.body.id_pessoa_juridica,
                     id_usuario: req.body.id_usuario
-                },
+                }
+
+            Revendedor.editar(revendedor,
                 function(result) {
                     console.log("Alterado com sucesso!!!");
                     res.redirect('/revendedor/listarpj');

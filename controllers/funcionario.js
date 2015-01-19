@@ -12,7 +12,8 @@ module.exports = function(app) {
         },
         inserir: function(req, res) {
             console.log(req.body.data_nascimento);
-            Funcionario.cadastrar({
+
+            var funcionario = {
                     nome: req.body.nome,
                     email: req.body.email,
                     telefone: req.body.telefone,
@@ -21,7 +22,9 @@ module.exports = function(app) {
                     rg: req.body.rg,
                     sexo: req.body.sexo,
                     nome_usuario: req.body.nome_usuario
-                },
+            }
+            if(Funcionario.validate){
+            Funcionario.cadastrar(funcionario,
                 function(result) {
                     console.log("Cadastrado com sucesso!!!");
                     res.redirect('/funcionario/index');
@@ -30,12 +33,14 @@ module.exports = function(app) {
                     console.log("Erro ao salvar!!!");
                     res.redirect('/funcionario/index');
                 })
+            }else{
+
+            }
           },   
         listar: function(req, res){       
            var funcionario = Funcionario.listar(
              function(result){
                 res.render("funcionario/listar", {lista: result.models});
-               // console.log(result);
                 return result;
              })
             },
@@ -48,7 +53,7 @@ module.exports = function(app) {
 
         },
         editar: function(req, res){
-            Funcionario.editar({
+            var funcionario = {
                     id_funcionario: req.params.id_funcionario,
                     nome: req.body.nome,
                     email: req.body.email,
@@ -59,7 +64,9 @@ module.exports = function(app) {
                     sexo: req.body.sexo,
                     pessoa_id: req.body.pessoa_id,
                     id_pessoa_fisica: req.body.id_pessoa_fisica
-                },
+            }
+
+            Funcionario.editar(funcionario,
                 function(result) {
                     console.log("Alterado com sucesso!!!");
                     res.redirect('/funcionario/listar');
