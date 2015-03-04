@@ -23,6 +23,9 @@ module.exports = function(app){
 		},
 		funcionario: function(req, res){
 			res.render('menu/menu_funcionario');
+		},
+		configuracao: function(req, res){
+			res.render('menu/menu_configuracao');
 		}
 
 	}

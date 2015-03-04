@@ -10,4 +10,5 @@ module.exports = function(app){
 	app.get("/credenciado", routesUtil.ensureAuthenticated, menu.credenciado);
 	app.get("/funcionario", routesUtil.ensureAuthenticated, menu.funcionario);
 	app.get("/fiscal", routesUtil.ensureAuthenticated, menu.fiscal);
+	app.get("/configuracao", routesUtil.ensureAuthenticated, menu.configuracao);
 }
