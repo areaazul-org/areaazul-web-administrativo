@@ -1,13 +1,13 @@
 extends ../layout
 
 block content
-  h3 Credenciado pessoa fisica
+  h3 Lista de configurações
   br 
 
   table(class="table well")
     thead
       tr
-        th(width="120px") Tempo maximo
+        th(width="150px") Tempo maximo
         th(width="250px") Tempo vencimento
         th(width="150px") Valor unitario
         th(width="45px") &nbsp;
@@ -17,9 +17,9 @@ block content
         tr
           if(valor.attributes.ativo == true)
             td #{valor.attributes.tempo_maximo}
-            td #{valor.attributes.tempo_vencimento}
+            td #{valor.attributes.tempo_tolerancia}
             td #{valor.attributes.valor_unitario}
             td
-             a(href='/credenciado/formEditar/#{valor.attributes.id_configuracao}', title="Editar") Editar 
+             a(href='/configuracao/formEditar/#{valor.attributes.id_configuracao}', title="Editar") Editar 
             td
-             a(href='/credenciado/desativar/#{valor.attributes.id_configuracao}', title="Desativar") Desativar
+             a(href='/configuracao/desativar/#{valor.attributes.id_configuracao}', title="Desativar") Desativar
