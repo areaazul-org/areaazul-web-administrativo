@@ -10,7 +10,7 @@ var flash = require('connect-flash');
 var passport = require('passport');
 var session = require('express-session')
 var expressValidator = require('express-validator');
-var passport = require('passport');
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
