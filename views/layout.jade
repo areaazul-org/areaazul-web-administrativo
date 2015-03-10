@@ -1,11 +1,15 @@
 doctype html
 html
 	head
-		title= title
-		link(rel='stylesheet', href='/stylesheets/pagina.css')
-		link(rel='stylesheet', href='/stylesheets/skinning.css')
-		link(rel='stylesheet', href='/stylesheets/menu.css')
-		script(src='/stylesheets/script.js')
+		block title
+			title Area Azul
+
+		block head
+			link(rel='stylesheet', href='/stylesheets/pagina.css')
+			link(rel='stylesheet', href='/stylesheets/skinning.css')
+			link(rel='stylesheet', href='/stylesheets/menu.css')
+			//- descomentar se houverem scripts gerais
+			//- script(src='/stylesheets/script.js')
 	body
 		div#container
 			div#topo
