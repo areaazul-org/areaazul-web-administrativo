@@ -1,0 +1,9 @@
+html, body, #mapa {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+div#mapa {
+    height: 400px;
+}

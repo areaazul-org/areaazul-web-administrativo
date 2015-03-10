@@ -1,5 +1,12 @@
 extends ../layout
 
+block title
+  title Area Azul - Mapa da Fiscaliza&ccedil;&atilde;o
+
+block append head
+  link(rel='stylesheet', href='/stylesheets/mapa.css')
+  script(src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAlhH5j780g-YIgEjF9f7nC9WM-EyGRI")
+
 block content
   h3 Fiscalizacoes
   br 
@@ -16,3 +23,7 @@ block content
           td #{valor.timestamp}
           td #{valor.placa}
           td #{valor.latitude + "," + valor.longitude}
+
+  div#mapa
+
+  script(src='/js/mapa.js')
