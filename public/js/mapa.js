@@ -6,7 +6,7 @@ jQuery(document).ready(function(){
 		$.ajax({
 			//Atencao: nao dar commit da url localhost!!!! Descomentar a uri de producao!
 			//url: "http://localhost:18300/fiscalizacao",
-			url: "http://api.demo.areaazul.org/fiscalizacao"
+			url: "http://api.demo.areaazul.org/fiscalizacao",
 			type: "GET",
 			dataType : "json",
 			success: function( json ) {
