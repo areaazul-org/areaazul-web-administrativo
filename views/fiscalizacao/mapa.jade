@@ -5,6 +5,7 @@ block title
 
 block append head
   link(rel='stylesheet', href='/stylesheets/mapa.css')
+  script(src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js")
   script(src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAlhH5j780g-YIgEjF9f7nC9WM-EyGRI")
 
 block content
@@ -23,6 +24,9 @@ block content
           td #{valor.timestamp}
           td #{valor.placa}
           td #{valor.latitude + "," + valor.longitude}
+
+  ul
+    div#lista
 
   div#mapa
 
