@@ -22,39 +22,41 @@ module.exports = function(app) {
                     rg: req.body.rg,
                     sexo: req.body.sexo
             }
-            if(Usuario.validate(usuario) == true){
-                Usuario.cadastrar(usuario,
-                         function(result) {
-                          // console.log(result);
-                           req.flash('info', 'Salvo com sucesso!');
-                           res.render('usuario', {message: req.flash('info')});
-                        },
-                        function(result) {
-                            req.flash('info', 'CPF já cadastrado!');
-                            console.log("CPF já cadastrado!!!");
-                            res.render('usuario', {message: req.flash('info')});
-                        });
-              }else{
-                    req.flash('info','Erro ao salvar!');
-                    console.log("Campos Obrigatórios devem ser preenchidos!!!");
-                    res.render('usuario', {message: req.flash('info')});
 
-              }
+            var arr = Usuario.validate(usuario);
+
+            if(arr.length == 0){
+                PessoaFisica.buscarCPF(usuario, function(model){
+                    Usuario.cadastrar(usuario,
+                     function(result) {
+                       req.flash('info', 'Salvo com sucesso!');
+                       res.render('usuario', {message: req.flash('info')});
+                    },
+                    function(result) {
+                        req.flash('info', 'Erro ao salvar!');
+                        res.render('usuario', {message: req.flash('info')});
+                    });
+                }, function(err){
+                    req.flash('info', 'CPF já cadastrado!');
+                    res.render('usuario', {message: req.flash('info')});
+                }); 
+            }else{
+                for(var i = 0; i<arr.length;i++)
+                req.flash('info',arr[i].problem);
+                res.render('usuario', {message: req.flash('info')});
+
+            }
           },   
         listar: function(req, res){       
            var usuario = Usuario.listar(
              function(result){
                 res.render("usuario/listar", {lista: result.models});
-              //  console.log(result);
-                return result;
              })
             },
         alterar: function(req, res){
             Usuario.procurar({ id_usuario: req.params.id_usuario},
             function(result){
                 res.render("usuario/formEditar", {value:result.attributes});
-             //   console.log(result.attributes);
-                return result;
             })
 
         },
@@ -71,7 +73,8 @@ module.exports = function(app) {
                     pessoa_id: req.body.pessoa_id,
                     id_pessoa_fisica: req.body.id_pessoa_fisica
              }
-         if(Usuario.validateAlteracao(usuario) == true){
+         var arr = Usuario.validate(usuario);
+         if(arr.length == 0){
             Usuario.editar(usuario,
                 function(result) {
                     console.log("Alterado com sucesso!!!");
@@ -82,9 +85,9 @@ module.exports = function(app) {
                     res.redirect('/usuario/listar');
                 })
             }else{
-                console.log("req.body"+req.body.login);
-                req.flash('info','Erro ao salvar!');
-                console.log("Campos Obrigatórios devem ser preenchidos!!!");
+                for(var i = 0; i<arr.length;i++)
+                req.flash('info',arr[i].problem);
+
                 res.render('usuario/formEditar', {value:req.body, message: req.flash('info')});
 
             }

@@ -26,6 +26,12 @@ module.exports = function(app){
 		},
 		configuracao: function(req, res){
 			res.render('menu/menu_configuracao');
+		},
+		menuprincipal: function(req, res){
+			res.render('menu/menu_principal');
+		},
+		fiscalizacao: function(req, res){
+			res.render('/fiscalizao/mapa');
 		}
 
 	}
