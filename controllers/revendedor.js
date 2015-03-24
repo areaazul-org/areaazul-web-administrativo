@@ -1,5 +1,6 @@
 module.exports = function(app) {
      var AreaAzul = require('areaazul'),
+         Veiculo = AreaAzul.models.veiculo,
         Revendedor = AreaAzul.models.revendedor;
     
     var revendedorController = {
@@ -120,6 +121,17 @@ module.exports = function(app) {
                     console.log("Erro ao alterar!!!");
                     res.redirect('/formEditarpj/:id_revendedor');
                 })
+        },
+        
+        ativacao: function(req, res){
+           
+            //console.log("tipoVeiculo"+tipoVeiculo);
+            res.render("revendedor/ativacao_revendedor");
+        },
+        ativar: function(req, res){
+
+
+            console.log("req---"+req.body);
         },
 
        desativarpf: function(req, res){

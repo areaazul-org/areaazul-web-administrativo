@@ -13,4 +13,5 @@ module.exports = function(app){
 	app.get("/configuracao", routesUtil.ensureAuthenticated, menu.configuracao);
 	app.get("/menu_principal", routesUtil.ensureAuthenticated, menu.menuprincipal);
 	app.get("/fiscalizacao/mapa", routesUtil.ensureAuthenticated, menu.fiscalizacao);
+	app.get("/menu_administrativo", routesUtil.ensureAuthenticated, menu.menu_administrativo);
 }

@@ -32,6 +32,9 @@ module.exports = function(app){
 		},
 		fiscalizacao: function(req, res){
 			res.render('/fiscalizao/mapa');
+		},
+		menu_administrativo: function(req, res){
+			res.render('menu/menu_administrativo');
 		}
 
 	}

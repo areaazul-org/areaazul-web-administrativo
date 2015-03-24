@@ -17,4 +17,7 @@ module.exports = function(app) {
     app.get('/revendedor/listarpf', routesUtil.ensureAuthenticated, revendedor.listarpf);
     app.post('/revendedor/editarpf/:id_revendedor', routesUtil.ensureAuthenticated, revendedor.editarpf);
     app.get('/revendedor/desativarpf/:id_revendedor', routesUtil.ensureAuthenticated, revendedor.desativarpf);
+
+    app.get('/revendedor/ativacao_revendedor', routesUtil.ensureAuthenticated, revendedor.ativacao);
+    app.post('/revendedor/ativar', routesUtil.ensureAuthenticated, revendedor.ativar);
 }

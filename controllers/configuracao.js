@@ -9,7 +9,7 @@ module.exports = function(app) {
         inserir: function(req, res){
 
             var configuracao = {
-                tempo_limite: req.body.tempo_limite,
+                tempo_limite_estacionamento: req.body.tempo_limite_estacionamento,
                 tempo_maximo: req.body.tempo_maximo,
                 tempo_tolerancia: req.body.tempo_tolerancia,
                 valor_unitario: req.body.valor_unitario,
