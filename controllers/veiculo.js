@@ -22,7 +22,8 @@ module.exports = function(app) {
                     modelo: req.body.modelo,
                     cor: req.body.cor,
                     ano_fabricado: req.body.ano_fabricado,
-                    ano_modelo: req.body.ano_modelo
+                    ano_modelo: req.body.ano_modelo,
+                    usuario_id: req.session.user_id 
             }
          if(Veiculo.validate(vehicle) == true){
                Veiculo.cadastrar(vehicle,

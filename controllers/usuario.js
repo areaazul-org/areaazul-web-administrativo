@@ -112,7 +112,8 @@ module.exports = function(app) {
                 conf_senha: req.body.conf_senha
             }
 
-            if(Usuario.validarSenha(usuario) == true){
+            var arr = Usuario.validarSenha(usuario);
+            if(arr.length == 0){
                 Usuario.alterarSenha(usuario,
                 function(result) {
                     req.flash('info','Alterado com sucesso!!!');
@@ -120,13 +121,13 @@ module.exports = function(app) {
                     res.redirect('/');
                 },
                 function(result) {
-                    req.flash('info','Senha antiga está incorreta!!!');
-                    console.log("Senha antiga está incorreta!!!");
+                    req.flash('info','Erro ao alterar!!!');
+                    console.log("Erro ao alterar!!!");
                     res.render('usuario/home', {value:result.attributes, message: req.flash('info')});
                 });
-            }else{
-                req.flash('info','Erro ao salvar!!');
-                console.log("Campos Obrigatórios devem ser preenchidos!!!");
+             }else{
+                for(var i = 0; i<arr.length;i++)
+                req.flash('info',arr[i].problem);
                 res.render('usuario/home', {value:req.body, message: req.flash('info')});
             }
     }
