@@ -166,11 +166,8 @@ module.exports = function(app) {
                             res.render("revendedor/ativacao_revendedor");
                     });
                 }, function(result){
-
                     Veiculo.cadastrar(vehicle, 
                         function(results){
-
-
                             var ativacao = {
                                 tipoVeiculo: req.body.tipoVeiculo,
                                 credito: req.body.credito,

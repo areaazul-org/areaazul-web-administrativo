@@ -26,7 +26,7 @@ module.exports = function(app) {
             var arr = Usuario.validate(usuario);
 
             if(arr.length == 0){
-                PessoaFisica.buscarCPF(usuario, function(model){
+                PessoaFisica.CPFnovo(usuario, function(model){
                     Usuario.cadastrar(usuario,
                      function(result) {
                        req.flash('info', 'Salvo com sucesso!');
