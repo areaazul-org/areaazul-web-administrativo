@@ -10,7 +10,7 @@ body{
 	height: auto;
 	margin-left: auto;
 	margin-right: auto;
-	border: solid thick #E6E8FA;
+	border: solid thick  #E6E6E6;
 	border-width: 0.15em;
 }
 
@@ -19,6 +19,7 @@ body{
 	background-repeat: no-repeat;
 	width:900px;
 	height: 95px;
+	background-color: #E6E6E6;
 }
 
 #corpo{
