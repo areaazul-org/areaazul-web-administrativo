@@ -11,20 +11,6 @@ block append head
 
 block content
   h3 Fiscalizacoes
-  br 
-
-  table#lista(class="table well")
-    thead
-      tr
-        th(width="40%") Data/Hora
-        th(width="20%") Placa
-        th(width="40%") Coordenadas
-      tbody
-      each valor, i in fiscalizacoes
-        tr
-          td #{valor.timestamp}
-          td #{valor.placa}
-          td #{valor.latitude + "," + valor.longitude}
 
   div#mapa
 
