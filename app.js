@@ -1,3 +1,5 @@
+'use strict';
+
 var express = require('express');
 var load = require('express-load');
 var path = require('path');
@@ -8,10 +10,10 @@ var bodyParser = require('body-parser');
 var app = express();
 var flash = require('connect-flash');
 var passport = require('passport');
-var session = require('express-session')
+var session = require('express-session');
 var expressValidator = require('express-validator');
 
-// view engine setup
+// View engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
 
@@ -35,41 +37,42 @@ require('./node_modules/areaazul/configuration/autenticacaoLocal')(passport);
 // Modulos - Modelo - Controler - Rotas
 load('controllers').then('routes').into(app);
 
-
-/// catch 404 and forward to error handler
+// Catch 404 and forward to error handler
 app.use(function(req, res, next) {
-    var err = new Error('Not Found');
-    err.status = 404;
-    next(err);
+  var err = new Error('Not Found');
+  err.status = 404;
+  next(err);
 });
 
-/// error handlers
-
-app.use(function(req, res, next){
-  // Set a flash message by passing the key, followed by the value, to req.flash().
+// Error handlers
+app.use(function(req, res, next) {
+  // Set a flash message by passing the key, followed by the value,
+  // to req.flash().
   res.locals.messages = req.flash();
   res.redirect('/');
+  next();
 });
 
-
-// development error handler will print stacktrace
 if (app.get('env') === 'development') {
-    app.use(function(err, req, res, next) {
-        res.status(err.status || 500);
-        res.render('error', {
-            message: err.message,
-            error: err
-        });
-    });
-}
-
-// production error handler no stacktraces leaked to user
-app.use(function(err, req, res, next) {
+  // Development error handler will print stacktrace
+  app.use(function(err, req, res, next) {
     res.status(err.status || 500);
     res.render('error', {
-        message: err.message,
-        error: {}
+      message: err.message,
+      error: err,
     });
+    next();
+  });
+} else {
+  // Production error handler no stacktraces leaked to user
+  app.use(function(err, req, res, next) {
+  res.status(err.status || 500);
+  res.render('error', {
+    message: err.message,
+    error: {},
+  });
+  next();
 });
+}
 
 module.exports = app;
