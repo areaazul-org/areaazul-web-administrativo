@@ -1,4 +1,3 @@
-var bcrypt = require('bcrypt');
 var passport = require('passport');
 var areaazul = require('areaazul');
 
@@ -30,13 +29,13 @@ module.exports = function(app) {
                         });
                     }
                     if(user.primeiro_acesso == true){
-          
+
                         console.log("user.id_usuario: "+user.id_usuario);
                         req.session.user_id = user.id_usuario;
                         console.log("req.session.user_id: "+req.session.user_id);
-                    
+
                       return res.render('usuario/home', {value:user});
-                      } 
+                      }
                         console.log("user.id_usuario: "+user.id_usuario);
                         req.session.user_id = user.id_usuario;
                         console.log("req.session.user_id: "+req.session.user_id);
@@ -44,6 +43,6 @@ module.exports = function(app) {
                 });
             })(req, res, next);
         }
-    } 
+    }
     return loginController;
 }

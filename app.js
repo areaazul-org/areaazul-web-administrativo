@@ -10,8 +10,10 @@ var bodyParser = require('body-parser');
 var app = express();
 var flash = require('connect-flash');
 var passport = require('passport');
+var LocalStrategy = require('passport-local');
 var session = require('express-session');
 var expressValidator = require('express-validator');
+var AreaAzul = require('areaazul');
 
 // View engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -31,8 +33,22 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(expressValidator());
 
-
-require('./node_modules/areaazul/configuration/autenticacaoLocal')(passport);
+passport.use(new LocalStrategy(
+  function(username, password, done) {
+    AreaAzul.models.UsuarioAdministrativo
+      .autorizado(username, password)
+      .then(function(user) {
+        if (!user) { return done(null, false); }
+        return done(null, user);
+      })
+      .catch(function(err) {
+        if (err.authentication_event) {
+          return done(null, false);
+        }
+        return done(err);
+      });
+  }
+));
 
 // Modulos - Modelo - Controler - Rotas
 load('controllers').then('routes').into(app);
