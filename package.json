@@ -7,21 +7,21 @@
   },
   "dependencies": {
     "areaazul": "git+ssh://git@bitbucket.org:solutions-inf-br/areaazul.git",
-    "body-parser": "^1.0.2",
+    "body-parser": "^1.13.1",
     "connect-flash": "^0.1.1",
-    "cookie-parser": "^1.0.1",
-    "dateutil": "^0.1.0",
-    "debug": "~0.7.4",
-    "express": "^4.2.0",
+    "cookie-parser": "^1.3.5",
+    "debug": "*",
+    "errorhandler": "*",
+    "express": "^4.13.0",
     "express-flash": "0.0.2",
     "express-load": "^1.1.14",
-    "express-session": "*",
-    "express-validator": "^2.11.0",
-    "jade": "^1.3.1",
+    "express-session": "^1.11.3",
+    "express-validator": "^2.12.1",
+    "jade": "^1.11.0",
     "moment": "^2.10.3",
-    "morgan": "^1.0.1",
+    "morgan": "^1.6.0",
     "passport": "^0.2.2",
     "passport-local": "^1.0.0",
-    "static-favicon": "^1.0.2"
+    "serve-favicon": "^2.3.0"
   }
 }
