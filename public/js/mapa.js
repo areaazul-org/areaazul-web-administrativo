@@ -1,9 +1,4 @@
 jQuery(document).ready(function() {
-  $('input[name=minutos]').TouchSpin({
-    min: 1,
-    max: 1440,
-    suffix: 'minutos',
-  });
   $.areaazul = {};
   $.areaazul.markers = [];
   $.areaazul.map = undefined;
@@ -21,13 +16,13 @@ jQuery(document).ready(function() {
             var medlat = (Number(_.max(json, 'latitude').latitude) + Number(_.min(json, 'latitude').latitude)) / 2;
             var medlng = (Number(_.max(json, 'longitude').longitude) + Number(_.min(json, 'longitude').longitude)) / 2;
             $.areaazul.map = new google.maps.Map(document.getElementById('mapa'),
-						{
-  center: {
-    lat: medlat,
-    lng: medlng
-  },
-  zoom: 10
-						});
+            {
+              center: {
+                lat: medlat,
+                lng: medlng
+              },
+              zoom: 10,
+            });
           }
           _.forEach(json, function(m) {
             var mc = new google.maps.LatLng(m.latitude, m.longitude);
@@ -48,4 +43,13 @@ jQuery(document).ready(function() {
       }
     });
   });
+  $('input[name=minutos]')
+    .TouchSpin({
+      min: 1,
+      max: 1440,
+      suffix: 'minutos',
+    })
+    .change(function() {
+
+    });
 });
