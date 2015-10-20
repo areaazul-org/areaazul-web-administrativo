@@ -11,11 +11,33 @@ block content
 
   form(role='form')
     legend Fiscalizações
-    .form-group
-      label(for='minutos') Minutos
-      input.form-control(name='minutos', type='text', placeholder='Minutos', value='60')
+    
 
-  div#mapa
+  div#containerCorpo
+      header.row
+        .col-md-5  
+        .col-md-2
+          .form-group
+            label(for='minutos') Minutos
+            input.form-control(name='minutos', type='text', placeholder='Minutos', value='60')
+        .col-md-5  
+      .row
+        .col-md-1
+        .col-md-4
+          .list-group
+            a.list-group-item.heading(href="#")
+              h4.list-group-item-heading Veículo 01
+              p.list-group-item-text Placa AAB-0909
+            a.list-group-item(href="#")
+              h4.list-group-item-heading Veículo 02
+              p.list-group-item-text Placa AAB-0909
+            a.list-group-item(href="#")
+              h4.list-group-item-heading Veículo 03
+              p.list-group-item-text Placa AAB-0909
+        .col-md-6
+          div#mapa
+        .col-md-1
+
 
 block append scripts
   script(src='https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAlhH5j780g-YIgEjF9f7nC9WM-EyGRI')

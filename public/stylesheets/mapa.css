@@ -3,7 +3,16 @@ html, body, #mapa {
 	margin: 0;
 	padding: 0;
 }
+div#corpo{
 
-div#mapa {
+}
+div#mapa1 {
     height: 400px;
+	width: 500px;
+}
+div#lista {
+
+    height: 400px;
+	width: 200px;
+	
 }
