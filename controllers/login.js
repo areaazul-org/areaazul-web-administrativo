@@ -13,13 +13,7 @@ module.exports = function(app) {
     },
     autenticar: function(req, res, next) {
       passport.authenticate('local', function(err, user) {
-        console.log('---err');
-        console.dir(err);
-        console.log('---user');
-        console.dir(user);
-        console.log('---');
         if (err || !user) {
-          console.log('Login1');
           return res.render('login', {
             error: 'true',
           });
