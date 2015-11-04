@@ -19,15 +19,18 @@ jQuery(document).ready(function() {
       // Nao dar commit da url localhost!!!!
       // Descomentar a uri de producao!
       // Desenvolvimento
-      // url: 'http://localhost:18300/fiscalizacao?minutos=' + minutos,
+
       // Producao
-      url: 'http://api.demo.areaazul.org/fiscalizacao?minutos=' + minutos,
+     /*url: 'http://api.demo.areaazul.org/fiscalizacao?minutos=' + minutos,*/ 
+      url: 'http://localhost:18300/fiscalizacao?minutos=' + minutos,
       type: 'GET',
       dataType: 'json',
       success: function(json) {
+
         var newMarkers = [];
         if (json.length > 0) {
           if (!$.areaazul.map) {
+            console.dir(json);
             $.areaazul.map = new google.maps.Map(
               document.getElementById('mapa'),
               {
@@ -39,10 +42,12 @@ jQuery(document).ready(function() {
               });
           }
           _.forEach(json, function(m) {
+ 
             var mc = new google.maps.LatLng(m.latitude, m.longitude);
             var ma = new google.maps.Marker({
               position: mc,
               title: m.placa,
+              
             });
             ma.setMap($.areaazul.map);
             newMarkers.push(m);
