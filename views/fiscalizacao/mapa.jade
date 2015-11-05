@@ -27,15 +27,36 @@ block content
     .col-md-4
       div#lista
         .list-group
-            each valor, i in lista
-              if valor.attributes.ativo == true
-                a.list-group-item.list-group-item-success(href="#")
-                  h4.list-group-item-heading-active #{valor.attributes.placa}
-                  p.list-group-item-text #{valor.attributes.modelo}
-              else if valor.attributes.ativo == false
-                a.list-group-item.list-group-item-danger(href="#")
-                  h4.list-group-item-heading #{valor.attributes.placa}
-                  p.list-group-item-text #{valor.attributes.modelo}
+            if lista["ativo"]
+              each valor, i in lista["ativo"].models
+                if valor.attributes.ativo == true
+                  a.list-group-item.list-group-item-success(href="#")
+                    h4.list-group-item-heading-active #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
+                else if valor.attributes.ativo == false
+                  a.list-group-item.list-group-item-danger(href="#")
+                    h4.list-group-item-heading #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
+            if lista["fiscalizado"]
+              each valor, i in lista["fiscalizado"].models
+                if valor.attributes.ativo == true
+                  a.list-group-item.list-group-item-info(href="#")
+                    h4.list-group-item-heading-active #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
+                else if valor.attributes.ativo == false
+                  a.list-group-item.list-group-item-info(href="#")
+                    h4.list-group-item-heading #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
+            if lista["tolerancia"]
+              each valor, i in lista["tolerancia"].models
+                if valor.attributes.ativo == true
+                  a.list-group-item.list-group-item-warning(href="#")
+                    h4.list-group-item-heading-active #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
+                else if valor.attributes.ativo == false
+                  a.list-group-item.list-group-item-warning(href="#")
+                    h4.list-group-item-heading #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
     .col-md-8
       div#mapa
     .col-md-0

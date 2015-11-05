@@ -10,8 +10,7 @@ module.exports = function() {
            /* res.render('fiscalizacao/mapa');*/
            Veiculo.listar(
              function(result){
-                console.dir(result.models);
-                res.render("fiscalizacao/mapa", {lista: result.models});
+                res.render("fiscalizacao/mapa", {lista: result});
                 
                 return result;
              })
