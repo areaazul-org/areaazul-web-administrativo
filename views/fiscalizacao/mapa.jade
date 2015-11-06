@@ -33,30 +33,18 @@ block content
                   a.list-group-item.list-group-item-success(href="#")
                     h4.list-group-item-heading-active #{valor.attributes.placa}
                     p.list-group-item-text #{valor.attributes.modelo}
-                else if valor.attributes.ativo == false
+            if lista["expirando"]
+              each valor, i in lista["expirando"].models
+                if valor.attributes.ativo == true
+                  a.list-group-item.list-group-item-warning(href="#")
+                    h4.list-group-item-heading-active #{valor.attributes.placa}
+                    p.list-group-item-text #{valor.attributes.modelo}
+            if lista["expirou"]
+              each valor, i in lista["expirou"].models
+                if valor.attributes.ativo == true
                   a.list-group-item.list-group-item-danger(href="#")
-                    h4.list-group-item-heading #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
-            if lista["fiscalizado"]
-              each valor, i in lista["fiscalizado"].models
-                if valor.attributes.ativo == true
-                  a.list-group-item.list-group-item-info(href="#")
                     h4.list-group-item-heading-active #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
-                else if valor.attributes.ativo == false
-                  a.list-group-item.list-group-item-info(href="#")
-                    h4.list-group-item-heading #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
-            if lista["tolerancia"]
-              each valor, i in lista["tolerancia"].models
-                if valor.attributes.ativo == true
-                  a.list-group-item.list-group-item-warning(href="#")
-                    h4.list-group-item-heading-active #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
-                else if valor.attributes.ativo == false
-                  a.list-group-item.list-group-item-warning(href="#")
-                    h4.list-group-item-heading #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
+                    p.list-group-item-text #{valor.attributes.modelo}            
     .col-md-8
       div#mapa
     .col-md-0
