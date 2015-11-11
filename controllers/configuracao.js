@@ -4,7 +4,7 @@ module.exports = function(app) {
 
     var configuracaoController = {
         index: function(req, res) {
-            res.render("configuracao/index");
+            res.render("configuracao/cadastrar");
         },
         inserir: function(req, res){
 
