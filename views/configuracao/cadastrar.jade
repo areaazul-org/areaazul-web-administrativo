@@ -18,6 +18,7 @@ block content
         .col-md-4
         .col-md-4  
       .row
+       form(name='form', role='form', action="/configuracao/salvar", method="POST")
         .col-md-3
         .row.myform
           .col-md-6
@@ -30,7 +31,7 @@ block content
                         label Valor ativa&#231&#227o:
                         .input-group
                           span.input-group-addon $
-                          input#teste.form-control(type='text', placeholder='', name='')
+                          input#teste.form-control(type='text', placeholder='', value="#{value.valor_ativacao}", name='valor_ativacao')
                     .form-group.col-lg-8
                       | Valor relativo ao tempo de ativa&#231&#227o.
               .panel.panel-primary
@@ -40,7 +41,7 @@ block content
                     .form-group.col-lg-4
                       label Tempo toler&#226ncia:
                       .input-group
-                          input#teste.form-control(type='text', placeholder='', name='')
+                          input#teste.form-control(type='text', placeholder='',  value="#{value.tempo_tolerancia}", name='tempo_tolerancia')
                           span.input-group-addon min
                     .form-group.col-lg-8
                       | Tempo em que o ve&#237culo estar&#225 em transi&#231&#227o do estado
@@ -50,7 +51,7 @@ block content
                     .form-group.col-lg-4
                       label Franquia:
                       .input-group
-                          input#teste.form-control(type='text', placeholder='', name='')
+                          input#teste.form-control(type='text', placeholder='',  value="#{value.franquia}", name='franquia')
                           span.input-group-addon min
                     .form-group.col-lg-8
                       | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
@@ -60,7 +61,7 @@ block content
                     .form-group.col-lg-4
                       label Ciclo ativa&#231&#227o:
                       .input-group
-                          input#teste.form-control(type='text', placeholder='', name='')
+                          input#teste.form-control(type='text', placeholder='',  value="#{value.ciclo_ativacao}", name='ciclo_ativacao')
                           span.input-group-addon min
                     .form-group.col-lg-8
                       | Tempo máximo de permanência permitida.
@@ -69,15 +70,15 @@ block content
                     .form-group.col-lg-4
                       label Ciclo fiscaliza&#231&#227o:
                       .input-group
-                          input#teste.form-control(type='text', placeholder='', name='')
+                          input#teste.form-control(type='text', placeholder='',  value="#{value.ciclo_fiscalizacao}", name='ciclo_fiscalizacao')
                           span.input-group-addon min
                     .form-group.col-lg-8
                       | Tempo em que o ve&#237culo estar&#225 fiscalizado.
-              div#butoes
-              .form-group
-                .controls
-                  button#button1id.btn.btn-small.btn-primary(name='button1id') Salvar
-                  button#button2id.btn.btn-danger.pull-right(name='button2id') Cancelar    
+                div#butoes
+                .form-group
+                  .controls
+                    button#button1id.btn.btn-small.btn-primary(name='button1id') Salvar
+                    button#button2id.btn.btn-danger.pull-right(name='button2id') Cancelar    
         .col-md-3
       footer.row
         .col-md-4  
