@@ -5,9 +5,6 @@ module.exports = function(app) {
     var configuracaoController = {
 
         alterar: function(req, res){
-
-            console.log("Req. .....");
-            console.dir(req.body)
             Configuracao.alterar({
                 valor_ativacao: req.body.valor_ativacao,
                 tempo_tolerancia: req.body.tempo_tolerancia,
@@ -16,16 +13,21 @@ module.exports = function(app) {
                 ciclo_fiscalizacao: req.body.ciclo_fiscalizacao,
             })
             .then(function(configuracao){
-                res.flash('info', 'Configurações alteradas com sucesso!');
-                res.render("configuracao", {
+                console.log("configuracao");
+                req.flash('info', 'Configurações alteradas com sucesso!');
+             /*   res.render("configuracao", {
                     message: res.flash('info')
-                });
+                });*/
+            res.redirect('/configuracao/');
             })
             .catch(function(err){
-                res.flash('info', 'Erro ao salvar!');
-                res.render("configuracao", {
+                console.log("Err");
+                console.dir(err);
+                req.flash('info', 'Erro ao salvar!');
+              /*  res.render("configuracao", {
                     message: res.flash('info')
-                });
+                });*/
+            res.redirect('/configuracao/');
             })
         },
 
