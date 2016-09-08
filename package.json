@@ -1,9 +1,22 @@
 {
   "name": "areaazul-web-administrativo",
   "version": "0.0.1",
+  "license": "UNLICENSED",
   "private": true,
+  "author": {
+    "name": "Flávio de Sousa",
+    "email": "fl@viodesousa.com",
+    "url": "https://flaviodesousa.com"
+  },
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node ./bin/areaazul-web-administrativo.js"
+  },
+  "publishConfig": {
+    "registry": "http://npm.flaviodesousa.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@bitbucket.org:solutions-inf-br/areaazul-web-administrativo.git"
   },
   "dependencies": {
     "areaazul": "git+ssh://git@bitbucket.org:solutions-inf-br/areaazul.git",
