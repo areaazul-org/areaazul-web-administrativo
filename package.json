@@ -19,7 +19,7 @@
     "url": "git@bitbucket.org:solutions-inf-br/areaazul-web-administrativo.git"
   },
   "dependencies": {
-    "areaazul": "git+ssh://git@bitbucket.org:solutions-inf-br/areaazul.git",
+    "areaazul": "^0.5.2",
     "body-parser": "^1.13.1",
     "connect-flash": "^0.1.1",
     "cookie-parser": "^1.3.5",
