@@ -1,8 +1,8 @@
 module.exports = function(app) {
     var AreaAzul = require('areaazul'),
-        Veiculo = AreaAzul.models.veiculo;
-        estado = AreaAzul.models.estado;
-  
+        Veiculo = AreaAzul.db.model('veiculo');
+        estado = AreaAzul.db.model('estado');
+
     var veiculoController = {
         index: function(req, res) {
            var est = new estado.listar(
@@ -23,7 +23,7 @@ module.exports = function(app) {
                     cor: req.body.cor,
                     ano_fabricado: req.body.ano_fabricado,
                     ano_modelo: req.body.ano_modelo,
-                    usuario_id: req.session.user_id 
+                    usuario_id: req.session.user_id
             }
          if(Veiculo.validate(vehicle) == true){
                Veiculo.cadastrar(vehicle,
@@ -72,7 +72,7 @@ module.exports = function(app) {
                         res.render("veiculo/formEditar", {value:resul.attributes, lista: result.attributes});
                     return resul;
                 });
-                
+
             })
         },
 

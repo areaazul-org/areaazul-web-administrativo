@@ -1,12 +1,12 @@
 module.exports = function(app) {
 
     var AreaAzul = require('areaazul'),
-        Usuario = AreaAzul.models.usuario,
-        PessoaFisica = AreaAzul.models.pessoafisica,
-        Pessoa = AreaAzul.models.pessoa;
+        Usuario = AreaAzul.db.model('usuario'),
+        PessoaFisica = AreaAzul.db.model('pessoafisica'),
+        Pessoa = AreaAzul.db.model('pessoa');
         app.locals.moment = require('moment');
 
-    var usuarioController = {        
+    var usuarioController = {
         index: function(req, res) {
             res.render('usuario/index');
         },
@@ -39,15 +39,15 @@ module.exports = function(app) {
                 }, function(err){
                     req.flash('info', 'CPF já cadastrado!');
                     res.render('usuario', {message: req.flash('info')});
-                }); 
+                });
             }else{
                 for(var i = 0; i<arr.length;i++)
                 req.flash('info',arr[i].problem);
                 res.render('usuario', {message: req.flash('info')});
 
             }
-          },   
-        listar: function(req, res){       
+          },
+        listar: function(req, res){
            var usuario = Usuario.listar(
              function(result){
                 res.render("usuario/listar", {lista: result.models});

@@ -1,6 +1,6 @@
 module.exports = function(app) {
     var AreaAzul = require('areaazul'),
-        Configuracao = AreaAzul.models.Configuracao;
+        Configuracao = AreaAzul.db.model('Configuracao');
 
     var configuracaoController = {
 
