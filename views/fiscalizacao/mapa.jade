@@ -11,15 +11,15 @@ block content
 
   form(role='form')
     legend Fiscalizações
-    
+
 
   div#containerCorpo
       header.row
-        .col-md-5  
+        .col-md-5
         .col-md-2
           .form-group
             label(for='minutos') Minutos
-            input.form-control(name='minutos', type='text', placeholder='Minutos', value='60')
+            input.form-control(id='minutos', name='minutos', type='text', placeholder='Minutos', value='60')
         .col-md-5
 
   .row
@@ -44,7 +44,7 @@ block content
                 if valor.attributes.ativo == true
                   a.list-group-item.list-group-item-danger(href="#")
                     h4.list-group-item-heading-active #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}            
+                    p.list-group-item-text #{valor.attributes.modelo}
     .col-md-8
       div#mapa
     .col-md-0
@@ -53,4 +53,5 @@ block content
 block append scripts
   script(src='https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAlhH5j780g-YIgEjF9f7nC9WM-EyGRI')
   script(src='http://plugin.rotoinfoinc.netdna-cdn.com/bootstrap-touchspin/bootstrap.touchspin.min.js')
+  script(src='/js/lib/js.cookie.js')
   script(src='/js/mapa.js')

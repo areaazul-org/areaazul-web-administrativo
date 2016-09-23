@@ -11,18 +11,12 @@ jQuery(document).ready(function() {
   $.areaazul.markers = [];
   $.areaazul.map = undefined;
   $.areaazul.minutosRef = $('input[name=minutos]');
+  $.areaazul.apiHost = Cookies.get('api-endpoint');
   $.areaazul.updateMarkers = function() {
     var minutos = Number($.areaazul.minutosRef.val());
     if (minutos <= 0) { return; }
     $.ajax({
-      // Atencao:
-      // Nao dar commit da url localhost!!!!
-      // Descomentar a uri de producao!
-      // Desenvolvimento
-
-      // Producao
-     /*url: 'http://api.demo.areaazul.org/fiscalizacao?minutos=' + minutos,*/ 
-      url: 'http://localhost:18300/fiscalizacao?minutos=' + minutos,
+      url: $.areaazul.apiHost + '/fiscalizacao?minutos=' + minutos,
       type: 'GET',
       dataType: 'json',
       success: function(json) {
@@ -42,12 +36,12 @@ jQuery(document).ready(function() {
               });
           }
           _.forEach(json, function(m) {
- 
+
             var mc = new google.maps.LatLng(m.latitude, m.longitude);
             var ma = new google.maps.Marker({
               position: mc,
               title: m.placa,
-              
+
             });
             ma.setMap($.areaazul.map);
             newMarkers.push(m);

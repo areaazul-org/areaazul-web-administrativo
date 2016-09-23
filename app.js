@@ -29,7 +29,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use((req, res, next) => {
-  res.set('X-AreaAzul-API-Endpoint', process.env.AREAAZUL_API_ENDPOINT);
+  res.cookie('api-endpoint', process.env.AREAAZUL_API_ENDPOINT);
   next();
 });
 app.use(session({
@@ -51,7 +51,7 @@ if (app.get('env') === 'development') {
   app.use(errorHandler());
 } else {
   // Production error handler no stacktraces leaked to user
-  app.use(function (err, req, res, next) {
+  app.use(function(err, req, res, next) {
     res.status(err.status || 500);
     res.render('error', {
       message: err.message,
