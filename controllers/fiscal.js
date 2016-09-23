@@ -1,12 +1,12 @@
 module.exports = function(app) {
 
     var AreaAzul = require('areaazul'),
-        Fiscal = AreaAzul.models.fiscal,
-        PessoaFisica = AreaAzul.models.pessoafisica,
-        Pessoa = AreaAzul.models.pessoa;
+        Fiscal = AreaAzul.db.model('fiscal'),
+        PessoaFisica = AreaAzul.db.model('pessoafisica'),
+        Pessoa = AreaAzul.db.model('pessoa');
         app.locals.moment = require('moment');
 
-    var fiscalController = {        
+    var fiscalController = {
         index: function(req, res) {
             res.render('fiscal/index');
         },
@@ -42,8 +42,8 @@ module.exports = function(app) {
 
             }
 
-          },   
-        listar: function(req, res){       
+          },
+        listar: function(req, res){
            var fiscal = Fiscal.listar(
              function(result){
                 res.render("fiscal/listar", {lista: result.models});

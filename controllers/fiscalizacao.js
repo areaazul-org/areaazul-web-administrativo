@@ -2,8 +2,8 @@
 
 module.exports = function() {
 	var AreaAzul = require('areaazul'),
-        Veiculo = AreaAzul.collections.Veiculos,
-        Ativacoes = AreaAzul.collections.Ativacoes;
+        Veiculo = AreaAzul.db.collection('Veiculos'),
+        Ativacoes = AreaAzul.db.collection('Ativacoes');
 
     return {
         mapa: function(req, res) {
@@ -11,7 +11,7 @@ module.exports = function() {
            Veiculo.listar(
              function(result){
                 res.render("fiscalizacao/mapa", {lista: result});
-                
+
                 return result;
              })
 

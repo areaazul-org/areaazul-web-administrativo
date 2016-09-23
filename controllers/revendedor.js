@@ -1,8 +1,8 @@
 module.exports = function(app) {
     var AreaAzul = require('areaazul'),
-        Veiculo = AreaAzul.models.veiculo,
-        Revendedor = AreaAzul.models.revendedor,
-        Ativacao = AreaAzul.models.ativacao;
+        Veiculo = AreaAzul.db.model('veiculo'),
+        Revendedor = AreaAzul.db.model('revendedor'),
+        Ativacao = AreaAzul.db.model('ativacao');
 
     var revendedorController = {
         index: function(req, res) {
@@ -159,14 +159,14 @@ module.exports = function(app) {
                         veiculo_id: result.id
                     };
 
-                    Ativacao.ativarPelaRevenda(ativacao, 
+                    Ativacao.ativarPelaRevenda(ativacao,
                         function(results){
-                            res.render("revendedor/ativacao_revendedor"); 
+                            res.render("revendedor/ativacao_revendedor");
                     }, function(results){
                             res.render("revendedor/ativacao_revendedor");
                     });
                 }, function(result){
-                    Veiculo.cadastrar(vehicle, 
+                    Veiculo.cadastrar(vehicle,
                         function(results){
                             var ativacao = {
                                 tipoVeiculo: req.body.tipoVeiculo,
@@ -174,7 +174,7 @@ module.exports = function(app) {
                                 usuario_id: req.session.user_id,
                                 veiculo_id: results.id
                             };
-                            Ativacao.ativarPelaRevenda(ativacao, 
+                            Ativacao.ativarPelaRevenda(ativacao,
                                 function(results){
                                     res.render("revendedor/ativacao_revendedor");
                                 }, function(results){

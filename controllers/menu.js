@@ -1,42 +1,47 @@
-module.exports = function(app){
-	var menuController = {
-		index: function(req, res){
-			res.render('menu/index');
-		},
-		usuario: function(req, res){
-			res.render('menu/menu_usuario');
-		},
-		estado: function(req, res){
-			res.render('menu/menu_estado');
-		},
-		veiculo: function(req, res){
-			res.render('menu/menu_veiculo');
-		},
-		revendedor: function(req, res){
-			res.render('menu/menu_revendedor');
-		},
-		credenciado: function(req, res){
-			res.render('menu/menu_credenciado');
-		},
-		fiscal: function(req, res){
-			res.render('menu/menu_fiscal');
-		},
-		funcionario: function(req, res){
-			res.render('menu/menu_funcionario');
-		},
-		configuracao: function(req, res){
-			res.render('menu/menu_configuracao');
-		},
-		menuprincipal: function(req, res){
-			res.render('menu/menu_principal');
-		},
-		fiscalizacao: function(req, res){
-			res.render('/fiscalizao/mapa');
-		},
-		menu_administrativo: function(req, res){
-			res.render('menu/menu_administrativo');
-		}
+module.exports.index = function(req, res) {
+  res.render('menu/index');
+};
 
-	}
-	return menuController;
-}
+module.exports.usuario = function(req, res) {
+  res.render('menu/menu_usuario');
+};
+
+module.exports.estado = function(req, res) {
+  res.render('menu/menu_estado');
+};
+
+module.exports.veiculo = function(req, res) {
+  res.render('menu/menu_veiculo');
+};
+
+module.exports.revendedor = function(req, res) {
+  res.render('menu/menu_revendedor');
+};
+
+module.exports.credenciado = function(req, res) {
+  res.render('menu/menu_credenciado');
+};
+
+module.exports.fiscal = function(req, res) {
+  res.render('menu/menu_fiscal');
+};
+
+module.exports.funcionario = function(req, res) {
+  res.render('menu/menu_funcionario');
+};
+
+module.exports.configuracao = function(req, res) {
+  res.render('menu/menu_configuracao');
+};
+
+module.exports.menuprincipal = function(req, res) {
+  res.render('menu/menu_principal');
+};
+
+module.exports.fiscalizacao = function(req, res) {
+  res.render('/fiscalizacao/mapa');
+};
+
+module.exports.menu_administrativo = function(req, res) {
+  res.render('menu/menu_administrativo');
+};

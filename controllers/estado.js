@@ -1,9 +1,9 @@
 module.exports = function(app) {
 
     var AreaAzul = require('areaazul'),
-        Estado = AreaAzul.models.estado;
+        Estado = AreaAzul.db.model('estado');
 
-    var estadoController = {        
+    var estadoController = {
         index: function(req, res) {
             res.render('estado/index');
         },
@@ -27,8 +27,8 @@ module.exports = function(app) {
                 req.flash('info','Preenche os campos obrigatórios!');
                 res.render('estado/index', {message: req.flash('info')});
             }
-          },   
-         listar: function(req, res){       
+          },
+         listar: function(req, res){
            var est = new Estado.listar(
              function(result){
                 res.render("estado/listar", {lista: result.models});
@@ -39,7 +39,7 @@ module.exports = function(app) {
 
        alterar: function(req, res){
             console.log(req.params.id_estado);
-        
+
             Estado.procurar({id_estado: req.params.id_estado},
             function(result){
 
