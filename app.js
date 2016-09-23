@@ -28,12 +28,16 @@ app.use(logger('dev'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res, next) => {
+  res.set('X-AreaAzul-API-Endpoint', process.env.AREAAZUL_API_ENDPOINT);
+  next();
+});
 app.use(session({
   secret: webSecret,
   name: 'areaazul-web-adm',
   resave: true,
   saveUninitialized: true,
-  cookie: { maxAge: 60000 },
+  cookie: {maxAge: 60000},
 }));
 app.use(flash());
 app.use(passport.initialize());
@@ -47,14 +51,14 @@ if (app.get('env') === 'development') {
   app.use(errorHandler());
 } else {
   // Production error handler no stacktraces leaked to user
-  app.use(function(err, req, res, next) {
-  res.status(err.status || 500);
-  res.render('error', {
-    message: err.message,
-    error: {},
+  app.use(function (err, req, res, next) {
+    res.status(err.status || 500);
+    res.render('error', {
+      message: err.message,
+      error: {},
+    });
+    next();
   });
-  next();
-});
 }
 
 module.exports = app;
