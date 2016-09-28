@@ -1,9 +1,9 @@
 /* globals jQuery: false, $: false, _: false, document: false, google: false,
-window: false */
+ window: false */
 
 function mediana(collection, attribute) {
-  return (Number(_.max(collection, attribute)[attribute]) +
-    Number(_.min(collection, attribute)[attribute])) / 2;
+  return (Number(_.max(collection, attribute)[ attribute ]) +
+    Number(_.min(collection, attribute)[ attribute ])) / 2;
 }
 
 jQuery(document).ready(function() {
@@ -14,7 +14,9 @@ jQuery(document).ready(function() {
   $.areaazul.apiHost = Cookies.get('api-endpoint');
   $.areaazul.updateMarkers = function() {
     var minutos = Number($.areaazul.minutosRef.val());
-    if (minutos <= 0) { return; }
+    if (minutos <= 0) {
+      return;
+    }
     $.ajax({
       url: $.areaazul.apiHost + '/fiscalizacao?minutos=' + minutos,
       type: 'GET',
@@ -30,9 +32,9 @@ jQuery(document).ready(function() {
               {
                 center: {
                   lat: mediana(json, 'latitude'),
-                  lng: mediana(json, 'longitude'),
+                  lng: mediana(json, 'longitude')
                 },
-                zoom: 10,
+                zoom: 10
               });
           }
           _.forEach(json, function(m) {
@@ -40,7 +42,7 @@ jQuery(document).ready(function() {
             var mc = new google.maps.LatLng(m.latitude, m.longitude);
             var ma = new google.maps.Marker({
               position: mc,
-              title: m.placa,
+              title: m.placa
 
             });
             ma.setMap($.areaazul.map);
@@ -53,7 +55,7 @@ jQuery(document).ready(function() {
         console.log('Error: ' + errorThrown);
         console.log('Status: ' + status);
         console.dir(xhr);
-      },
+      }
     });
   };
   google.maps.event.addDomListener(window, 'load', $.areaazul.updateMarkers);
@@ -61,7 +63,7 @@ jQuery(document).ready(function() {
     .TouchSpin({
       min: 1,
       max: 1440,
-      suffix: 'minutos',
+      suffix: 'minutos'
     })
     .change($.areaazul.updateMarkers);
 });
