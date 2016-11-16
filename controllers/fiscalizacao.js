@@ -1,22 +1,21 @@
 'use strict';
 
 module.exports = function() {
-	var AreaAzul = require('areaazul'),
-        Veiculo = AreaAzul.db.collection('Veiculos'),
-        Ativacoes = AreaAzul.db.collection('Ativacoes');
+  const AreaAzul = require('areaazul');
+  const Veiculo = AreaAzul.facade.Veiculo;
+  const Ativacoes = AreaAzul.facade.Ativacao;
 
-    return {
-        mapa: function(req, res) {
-           /* res.render('fiscalizacao/mapa');*/
-           Veiculo.listar(
-             function(result){
-                res.render("fiscalizacao/mapa", {lista: result});
+  return {
+    mapa: function(req, res) {
+      Veiculo.listar(
+        function(result) {
+          res.render('fiscalizacao/mapa', { lista: result });
 
-                return result;
-             })
+          return result;
+        })
 
 
-        },
-    };
+    }
+  };
 
 };

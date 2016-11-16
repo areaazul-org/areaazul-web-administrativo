@@ -1,7 +1,7 @@
 'use strict';
 
 var AreaAzul = require('areaazul');
-var UsuarioAdministrativo = AreaAzul.db.model('UsuarioAdministrativo');
+var UsuarioAdministrativo = AreaAzul.facade.UsuarioAdministrativo;
 var BusinessException = AreaAzul.BusinessException;
 var LocalStrategy = require('passport-local').Strategy;
 

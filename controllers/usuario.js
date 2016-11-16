@@ -1,7 +1,7 @@
 const debug = require('debug')('areaazul:controllers:usuario');
 const AreaAzul = require('areaazul');
-const Usuario = AreaAzul.db.model('Usuario');
-const PessoaFisica = AreaAzul.db.model('PessoaFisica');
+const Usuario = AreaAzul.facade.Usuario;
+const PessoaFisica = AreaAzul.facade.PessoaFisica;
 
 module.exports.index = function (req, res) {
   res.render('usuario/index');

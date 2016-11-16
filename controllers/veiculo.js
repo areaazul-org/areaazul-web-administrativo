@@ -1,7 +1,7 @@
 const debug = require('debug')('areaazul:controllers:veiculo');
 const AreaAzul = require('areaazul');
-const Veiculo = AreaAzul.db.model('Veiculo');
-const Estado = AreaAzul.db.model('Estado');
+const Veiculo = AreaAzul.facade.Veiculo;
+const Estado = AreaAzul.facade.Estado;
 
 module.exports.index = function (req, res) {
   new Estado.listar(
