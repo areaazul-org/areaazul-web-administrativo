@@ -131,6 +131,10 @@ module.exports = function(app) {
           console.log('Erro ao alterar!!!');
           res.redirect('/formEditarpj/:id_revendedor');
         })
+    },
+    creditos: function(req, res) {
+    },
+    salvarCreditos: function(req, res) {
     }
   };
 }

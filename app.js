@@ -19,7 +19,7 @@ const expressValidator = require('express-validator');
 
 // View engine setup
 app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'jade');
+app.set('view engine', 'pug');
 
 const webSecret = process.env.AREAAZUL_WEB_SECRET || '4r344zu1';
 
@@ -37,7 +37,7 @@ app.use(session({
   name: 'areaazul-web-adm',
   resave: true,
   saveUninitialized: true,
-  cookie: { maxAge: 60000 },
+  cookie: { maxAge: 60000 }
 }));
 app.use(flash());
 app.use(passport.initialize());
@@ -45,7 +45,7 @@ app.use(passport.session());
 app.use(expressValidator());
 
 // Modulos - Modelo - Controler - Rotas
-consign
+consign()
   .include('controllers')
   .then('routes')
   .into(app);
@@ -53,12 +53,12 @@ consign
 if (app.get('env') === 'development') {
   app.use(errorHandler());
 } else {
-  // Production error handler no stacktraces leaked to user
+  // Production error handler no stack traces leaked to user
   app.use(function(err, req, res, next) {
     res.status(err.status || 500);
     res.render('error', {
       message: err.message,
-      error: {},
+      error: {}
     });
     next();
   });
