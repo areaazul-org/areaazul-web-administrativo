@@ -30,7 +30,7 @@ module.exports = function(passport) {
     },
     function(req, username, password, done) {
       UsuarioAdministrativo
-        .autorizado(username, password)
+        .autentico(username, password)
         .then(function(user) {
           if (!user) { return done(null, false); }
           return done(null, user);
