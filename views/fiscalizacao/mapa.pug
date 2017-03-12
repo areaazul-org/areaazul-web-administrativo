@@ -4,54 +4,44 @@ block title
   title Area Azul - Mapa da Fiscaliza&ccedil;&atilde;o
 
 block append head
-  link(rel='stylesheet', href='http://plugin.rotoinfoinc.netdna-cdn.com/bootstrap-touchspin/bootstrap.touchspin.min.css')
-  link(rel='stylesheet', href='/stylesheets/mapa.css')
+  link(rel='stylesheet', href='/css/lib/bootstrap.touchspin.min.css')
+  link(rel='stylesheet', href='/css/mapa.css')
 
 block content
 
-  form(role='form')
-    legend Fiscalizações
-
+  div#mapa
 
   div#containerCorpo
       header.row
-        .col-md-5
-        .col-md-2
+        .col-md-4.col-md-offset-4
           .form-group
             label(for='minutos') Minutos
-            input.form-control(id='minutos', name='minutos', type='text', placeholder='Minutos', value='60')
-        .col-md-5
+            input(id='minutos', name='minutos', type='text', placeholder='Minutos', value='60')
 
   .row
-    .col-md-0
     .col-md-4
       div#lista
         .list-group
             if lista["ativo"]
-              each valor, i in lista["ativo"].models
-                if valor.attributes.ativo == true
-                  a.list-group-item.list-group-item-success(href="#")
-                    h4.list-group-item-heading-active #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
+              each veiculo, i in lista["ativo"]
+                a.list-group-item.list-group-item-success(href="#")
+                  h4.list-group-item-heading-active #{veiculo.placa}
+                  p.list-group-item-text #{veiculo.modelo}
             if lista["expirando"]
-              each valor, i in lista["expirando"].models
-                if valor.attributes.ativo == true
-                  a.list-group-item.list-group-item-warning(href="#")
-                    h4.list-group-item-heading-active #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
+              each veiculo, i in lista["expirando"]
+                a.list-group-item.list-group-item-warning(href="#")
+                  h4.list-group-item-heading-active #{veiculo.placa}
+                  p.list-group-item-text #{veiculo.modelo}
             if lista["expirou"]
-              each valor, i in lista["expirou"].models
-                if valor.attributes.ativo == true
-                  a.list-group-item.list-group-item-danger(href="#")
-                    h4.list-group-item-heading-active #{valor.attributes.placa}
-                    p.list-group-item-text #{valor.attributes.modelo}
+              each veiculo, i in lista["expirou"]
+                a.list-group-item.list-group-item-danger(href="#")
+                  h4.list-group-item-heading-active #{veiculo.placa}
+                  p.list-group-item-text #{veiculo.modelo}
     .col-md-8
-      div#mapa
-    .col-md-0
 
 
 block append scripts
   script(src='https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAlhH5j780g-YIgEjF9f7nC9WM-EyGRI')
-  script(src='http://plugin.rotoinfoinc.netdna-cdn.com/bootstrap-touchspin/bootstrap.touchspin.min.js')
+  script(src='/js/lib/bootstrap.touchspin.min.js')
   script(src='/js/lib/js.cookie.js')
   script(src='/js/mapa.js')

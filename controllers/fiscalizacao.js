@@ -7,14 +7,13 @@ module.exports = function() {
 
   return {
     mapa: function(req, res) {
-      Veiculo.listar(
-        function(result) {
+      Veiculo
+        .listar()
+        .then(result => {
           res.render('fiscalizacao/mapa', { lista: result });
 
           return result;
-        })
-
-
+        });
     }
   };
 

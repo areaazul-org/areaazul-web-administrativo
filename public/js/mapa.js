@@ -13,17 +13,16 @@ jQuery(document).ready(function() {
   $.areaazul.minutosRef = $('input[name=minutos]');
   $.areaazul.apiHost = Cookies.get('api-endpoint');
   $.areaazul.updateMarkers = function() {
-    var minutos = Number($.areaazul.minutosRef.val());
+    let minutos = Number($.areaazul.minutosRef.val());
     if (minutos <= 0) {
       return;
     }
     $.ajax({
       url: $.areaazul.apiHost + '/fiscalizacao?minutos=' + minutos,
       type: 'GET',
-      dataType: 'json',
-      success: function(json) {
-
-        var newMarkers = [];
+      dataType: 'json'})
+      .then(function(json) {
+        let newMarkers = [];
         if (json.length > 0) {
           if (!$.areaazul.map) {
             console.dir(json);
@@ -38,25 +37,22 @@ jQuery(document).ready(function() {
               });
           }
           _.forEach(json, function(m) {
-
-            var mc = new google.maps.LatLng(m.latitude, m.longitude);
-            var ma = new google.maps.Marker({
+            let mc = new google.maps.LatLng(m.latitude, m.longitude);
+            let ma = new google.maps.Marker({
               position: mc,
               title: m.placa
-
             });
             ma.setMap($.areaazul.map);
             newMarkers.push(m);
           });
           $.areaazul.markers = newMarkers;
         }
-      },
-      error: function(xhr, status, errorThrown) {
+      })
+      .catch(function(xhr, status, errorThrown) {
         console.log('Error: ' + errorThrown);
         console.log('Status: ' + status);
         console.dir(xhr);
-      }
-    });
+      });
   };
   google.maps.event.addDomListener(window, 'load', $.areaazul.updateMarkers);
   $.areaazul.minutosRef
