@@ -7,23 +7,32 @@ html
     block head
       meta(charset='utf-8')
       meta(http-equiv='X-UA-Compatible', content='IE=edge')
-      meta(name='viewport', content='width=device-width, initial-scale=1')
-      link(rel='stylesheet', media='screen', href='//netdna.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css')
-      link(rel='stylesheet', href='/stylesheets/pagina.css')
-      link(rel='stylesheet', href='/stylesheets/skinning.css')
-      link(rel='stylesheet', href='/stylesheets/menu.css')
+      meta(name='viewport' content='width=device-width, initial-scale=1')
+      link(rel='stylesheet' media='screen' href='/css/lib/bootstrap.min.css')
+      link(rel='stylesheet' href='/css/lib/bootstrap-theme.min.css')
+      link(rel='stylesheet' href='/css/layout.css')
   body
+    nav(class='navbar navbar-inverse navbar-fixed-top' role='navigation')
+      div.navbar-header
+        button(type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse')
+          span.sr-only Ativar navegação
+          span.icon-bar
+          span.icon-bar
+          span.icon-bar
+        a(class='navbar-brand' href='/') areaazul.org REVENDAS
+      div.navbar-collapse.collapse
+        ul.nav.navbar-nav
+          li: a(href='/') Início
+          li: a(href='/configuracao') Configuração
+          li: a(href='/fiscalizacao/mapa') Fiscalização
+          li: a(href='/logout') Sair
+    div#espacoNavBar
     div#container
       div#topo
 
       block optionuser
 
       div#corpo
-        center
-          table
-            tr
-              td
-                span#mesagem
           div#espacotop
 
           block content
@@ -35,6 +44,6 @@ html
           span#textorodape Copyright © Solutions - 2012-2015 Área Azul
 
     block scripts
-      script(src="https://cdnjs.cloudflare.com/ajax/libs/lodash-compat/3.5.0/lodash.min.js")
-      script(src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js")
-      script(src='//netdna.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js')
+      script(src='/js/lib/lodash.core.min.js')
+      script(src='/js/lib/jquery-3.1.1.min.js')
+      script(src='/js/lib/bootstrap.min.js')
