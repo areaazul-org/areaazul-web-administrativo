@@ -24,13 +24,14 @@ module.exports = function(app) {
             res.render('estado/index', { message: req.flash('info') });
           })
       } else {
-        req.flash('info', 'Preenche os campos obrigatórios!');
+        req.flash('info', 'Preencha os campos obrigatórios!');
         res.render('estado/index', { message: req.flash('info') });
       }
     },
     listar: function(req, res) {
-      var est = new Estado.listar(
-        function(result) {
+      Estado
+        .listar()
+        .then(result => {
           res.render("estado/listar", { lista: result.models });
           console.log(result);
           return result;

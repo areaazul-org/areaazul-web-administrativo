@@ -1,7 +1,5 @@
 extends ../layout
 
-		
-		
 block optionuser
 	div#corpooptionuser
 		div#filhooptionuser
@@ -27,7 +25,7 @@ block content
 			br
 			br
 			center
-			-if(message)
+			if(message)
 				label#messages #{message}
 			br
 			br
@@ -35,25 +33,25 @@ block content
 
 				tr
 					td
-						label#textoFormulario Nome 
-						label#obrigatorios *
+						label.textoFormulario Nome
+						label.obrigatorios *
 					td
 						input(id="nome" name="nome" type="text" maxlength="20" size="1" style="background-color:  #e2e9ee; width: 104px;")
 				tr
 					td
-						label#textoFormulario UF 
-						label#obrigatorios * 
+						label.textoFormulario UF
+						label.obrigatorios *
 					td
 						input(id="uf" name="uf" type="text" maxlength="2" size="1" style="background-color:  #e2e9ee; width: 60px;")
 				tr
 					td &nbsp;
 					td &nbsp;
 				tr
-					td 
-						label#obrigatorios (*) Campos obrigatórios
-				
 					td
-						&nbsp
-				
+						label.obrigatorios (*) Campos obrigatórios
+
+					td
+						| &nbsp
+
 					td
 						input(type="submit" id="buttonSave" name="buttonSave" value="Salvar")
