@@ -11,17 +11,17 @@ block content
 
   div#mapa
 
-  div#containerCorpo
-      header.row
-        .col-md-4.col-md-offset-4
-          .form-group
-            label(for='minutos') Minutos
-            input(id='minutos', name='minutos', type='text', placeholder='Minutos', value='60')
+  div.container
+    .row
+      .col-md-4.col-md-offset-4.col-sm-8.col-sm-offset-2.col-xs-12
+        .form-group
+          label(for='minutos') Minutos
+          input(id='minutos', name='minutos', type='text', placeholder='Minutos', value='60')
 
-  .row
-    .col-md-4
-      div#lista
-        .list-group
+    .row
+      .col-md-4
+        div
+          .list-group
             if lista["ativo"]
               each veiculo, i in lista["ativo"]
                 a.list-group-item.list-group-item-success(href="#")
@@ -37,7 +37,6 @@ block content
                 a.list-group-item.list-group-item-danger(href="#")
                   h4.list-group-item-heading-active #{veiculo.placa}
                   p.list-group-item-text #{veiculo.modelo}
-    .col-md-8
 
 
 block append scripts
