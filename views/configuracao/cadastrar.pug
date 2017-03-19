@@ -1,84 +1,87 @@
 extends ../layout
 
 block content
-    body()
-        if message
-            .alert.alert-danger
-                button.close(type='button', data-dismiss='alert') x
-                strong #{message}
-        div#containerCorpo
-            header.row
-                .col-md-4  
-                .col-md-4
-                .col-md-4  
-            .row
-                form(name='form', role='form', action="/configuracao", method="POST")
-                    .col-md-3
-                    .row.myform
-                        .col-md-6
-                            .row
-                                .panel.panel-primary
-                                    .panel-heading Valores
-                                    .panel-body
-                                        .row
-                                            .form-group.col-lg-4
-                                                label Valor ativa&#231&#227o:
-                                                .input-group
-                                                    span.input-group-addon $
-                                                    input#teste.form-control(type='text', placeholder='', value="#{value.valor_ativacao}", name='valor_ativacao')
-                                            .form-group.col-lg-8
-                                                | Valor relativo ao tempo de ativa&#231&#227o.
-                                .panel.panel-primary
-                                    .panel-heading Tempos
-                                    .panel-body
-                                        .row
-                                            .form-group.col-lg-4
-                                                label Tempo toler&#226ncia:
-                                                .input-group
-                                                    input.form-control(type='text', placeholder='',  value="#{value.tempo_tolerancia}", name='tempo_tolerancia')
-                                                    span.input-group-addon min
-                                            .form-group.col-lg-8
-                                                | Tempo em que o ve&#237culo estar&#225 em transi&#231&#227o do estado
-                                                | de ativado para desativado.
-                                        hr(size='10', width='100%')
-                                        .row
-                                            .form-group.col-lg-4
-                                                label Franquia:
-                                                .input-group
-                                                    input.form-control(type='text', placeholder='',  value="#{value.franquia}", name='franquia')
-                                                    span.input-group-addon min
-                                            .form-group.col-lg-8
-                                                | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
-                                                | estabelecimento e comprar cr&#233ditos.
-                                        hr(size='10', width='100%')
-                                        .row
-                                            .form-group.col-lg-4
-                                                label Ciclo ativa&#231&#227o:
-                                                .input-group
-                                                    input.form-control(type='text', placeholder='',  value="#{value.ciclo_ativacao}", name='ciclo_ativacao')
-                                                    span.input-group-addon min
-                                            .form-group.col-lg-8
-                                                | Tempo máximo de permanência permitida.
-                                        hr(size='10', width='100%')
-                                        .row
-                                            .form-group.col-lg-4
-                                                label Ciclo fiscaliza&#231&#227o:
-                                                .input-group
-                                                    input.form-control(type='text', placeholder='',  value="#{value.ciclo_fiscalizacao}", name='ciclo_fiscalizacao')
-                                                    span.input-group-addon min
-                                            .form-group.col-lg-8
-                                                | Tempo em que o ve&#237culo estar&#225 fiscalizado.
-                                div#butoes
-                                    .form-group
-                                        .controls
-                                            button#button1id.btn.btn-small.btn-primary(name='button1id') Salvar
-                                            button#button2id.btn.btn-danger.pull-right(name='button2id') Cancelar
-                    .col-md-3
-            footer.row
-                .col-md-4  
-                .col-md-4
-                .col-md-4  
-
-
-
-
+    .container
+        if messages
+            each message in messages.danger
+                .alert.alert-danger.alert-dismissible
+                    button.close(type='button' data-dismiss='alert' aria-label='Close')
+                        span(aria-hidden='true') &times;
+                    span.glyphicon.glyphicon-remove-sign
+                    strong= message
+            each message in messages.warning
+                .alert.alert-warning.alert-dismissible
+                    button.close(type='button' data-dismiss='alert' aria-label='Close')
+                        span(aria-hidden='true') &times;
+                    span.glyphicon.glyphicon-question-sign
+                    strong= message
+            each message in messages.info
+                .alert.alert-info.alert-dismissible
+                    button.close(type='button' data-dismiss='alert' aria-label='Close')
+                        span(aria-hidden='true') &times;
+                    span.glyphicon.glyphicon-info-sign
+                    strong= message
+            each message in messages.success
+                .alert.alert-success.alert-dismissible
+                    button.close(type='button' data-dismiss='alert' aria-label='Close')
+                        span(aria-hidden='true') &times;
+                    span.glyphicon.glyphicon-ok-sign
+                    strong= message
+        form(name='form', role='form', action="/configuracao", method="POST")
+            .row.col-md-6.col-md-offset-3
+                .panel.panel-primary
+                    .panel-heading Valores
+                    .panel-body
+                        .form-group.col-lg-4
+                            label Valor ativa&#231&#227o:
+                            .input-group
+                                span.input-group-addon $
+                                input.form-control(type='text', placeholder='', value=configuracao.valor_ativacao_reais, name='valor_ativacao_reais')
+                        .form-group.col-lg-8
+                            | Valor padrão de uma ativação.
+            .row.col-md-6.col-md-offset-3
+                .panel.panel-primary
+                    .panel-heading Tempos
+                    .panel-body
+                        .row
+                            .form-group.col-lg-4
+                                label Tempo toler&#226ncia:
+                                .input-group
+                                    input.form-control(type='text', placeholder='',  value=configuracao.tempo_tolerancia_minutos, name='tempo_tolerancia_minutos')
+                                    span.input-group-addon min
+                            .form-group.col-lg-8
+                                | Tempo em que o ve&#237culo estar&#225 em transi&#231&#227o do estado
+                                | de ativado para desativado.
+                        hr(size='10', width='100%')
+                        .row
+                            .form-group.col-lg-4
+                                label Franquia:
+                                .input-group
+                                    input.form-control(type='text', placeholder='',  value=configuracao.franquia_minutos, name='franquia_minutos')
+                                    span.input-group-addon min
+                            .form-group.col-lg-8
+                                | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
+                                | estabelecimento e comprar cr&#233ditos.
+                        hr(size='10', width='100%')
+                        .row
+                            .form-group.col-lg-4
+                                label Ciclo ativa&#231&#227o:
+                                .input-group
+                                    input.form-control(type='text', placeholder='',  value=configuracao.ciclo_ativacao_minutos, name='ciclo_ativacao_minutos')
+                                    span.input-group-addon min
+                            .form-group.col-lg-8
+                                | Tempo máximo de permanência permitida.
+                        hr(size='10', width='100%')
+                        .row
+                            .form-group.col-lg-4
+                                label Ciclo fiscaliza&#231&#227o:
+                                .input-group
+                                    input.form-control(type='text', placeholder='',  value=configuracao.ciclo_fiscalizacao_minutos, name='ciclo_fiscalizacao_minutos')
+                                    span.input-group-addon min
+                            .form-group.col-lg-8
+                                | Tempo em que o ve&#237culo estar&#225 fiscalizado.
+            .row.col-md-6.col-md-offset-3
+                .form-group
+                    .controls
+                        button.btn.btn-small.btn-primary.col-6(name='button1id') Salvar
+                        button.btn.btn-danger.pull-right.col-6(name='button2id') Cancelar

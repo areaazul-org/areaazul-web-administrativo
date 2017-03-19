@@ -1,7 +1,7 @@
 module.exports = function(app) {
-  var configuracao = app.controllers.configuracao;
-  var routesUtil = require('../routes/utils');
+  const Configuracao = app.controllers.configuracao;
+  const RoutesUtil = require('../routes/utils');
 
-  app.post('/configuracao', routesUtil.ensureAuthenticated, configuracao.alterar);
-  app.get('/configuracao', routesUtil.ensureAuthenticated, configuracao.buscarConfiguracao);
+  app.post('/configuracao', RoutesUtil.ensureAuthenticated, Configuracao.alterar);
+  app.get('/configuracao', RoutesUtil.ensureAuthenticated, Configuracao.buscarConfiguracao);
 };
