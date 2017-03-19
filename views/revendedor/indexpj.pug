@@ -1,11 +1,5 @@
 extends ../layout
 
-block optionuser
-	div#corpooptionuser
-		div#filhooptionuser
-			a(href="/revendedor")
-				img(src= "../images/icons/back.png" id="imgoptionuser")
-
 block content
 	table#tabelatitulopagina
 		tr
@@ -14,31 +8,31 @@ block content
 					tr
 						td &nbsp;
 					tr
-						td &nbsp;	
+						td &nbsp;
 					tr
 						td &nbsp;
 	div
-		form(action="/revendedor/cadastrar_revendedor" method="post" align="center")
+		form(action="/revendedor/cadastrar_revendedor" method="post")
 			fieldset(id="first")
 				label#tituloPagina Dados de Revendedor
 				br
 				br
 				center
-				-if(message)
+				if(message)
 					label#messages #{message}
 				br
 				br
 				table
 					tr
 						td
-							label#textoFormulario CNPJ 
-							label#obrigatorios *
+							label.textoFormulario CNPJ
+							label.obrigatorios *
 						td
-							label#textoFormulario Nº Celular 
-							label#obrigatorios *
+							label.textoFormulario Nº Celular
+							label.obrigatorios *
 						td
-							label#textoFormulario Nº Telefone 
-							label#obrigatorios *
+							label.textoFormulario Nº Telefone
+							label.obrigatorios *
 					tr
 						td
 							input(type="text" id="cnpj" name="cnpj" maxlength="14" size="1" style="background-color:  #e2e9ee; width: 85px;")
@@ -48,34 +42,34 @@ block content
 							input(type="text"  id="contato" name="contato"  maxlength="11" size="1" style=" background-color:  #e2e9ee; width: 80px;")
 					tr
 						td(colspan="3")
-							label#textoFormulario Razão Social 
-							label#obrigatorios *
+							label.textoFormulario Razão Social
+							label.obrigatorios *
 					tr
 						td(colspan="3")
 							input(type="text"  id="razao_social" name="razao_social" maxlength="14" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
 					tr
 						td(colspan="3")
-							label#textoFormulario Nome Fantasia 
-							label#obrigatorios *
+							label.textoFormulario Nome Fantasia
+							label.obrigatorios *
 					tr
 						td(colspan="3")
 							input(type="text" id="nome" name="nome" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
 					tr
 						td(colspan="3")
-							label#textoFormulario E-mail 
-							label#obrigatorios *
+							label.textoFormulario E-mail
+							label.obrigatorios *
 					tr
 						td(colspan="3")
 							input(type="text" id="email" name="email" maxlength="50" size="1" style="background-color:  #e2e9ee; width: 99.5%;")
 					tr
 						td(colspan="2")
 							input(type="checkbox")
-							label#textoFormulario  Aceito os 
+							label.textoFormulario  Aceito os
 							a(href="#" id="textoFormulario" title="Termos de Serviço" target="_blank") Termos de Serviço
 					tr
 						td &nbsp;
 					tr
-						td 
-							label#obrigatorios (*) Campos obrigatórios
+						td
+							label.obrigatorios (*) Campos obrigatórios
 						td
 							button(id="buttonSave" name="buttonSave") Salvar

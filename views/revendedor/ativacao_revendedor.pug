@@ -1,10 +1,5 @@
 extends ../layout
 
-block optionuser
-	div#corpooptionuser
-		div#filhooptionuser
-			a(href="/revendedor")
-				img(src= "../images/icons/back.png" id="imgoptionuser")
 block content
 	table#tabelatitulopagina
 		tr
@@ -13,31 +8,31 @@ block content
 					tr
 						td &nbsp;
 					tr
-						td &nbsp;	
+						td &nbsp;
 					tr
 						td &nbsp;
 	div
-		form(action="/revendedor/ativar"  method="post" align="center")
+		form(action="/revendedor/ativar"  method="post")
 			fieldset(id="first")
 				label#tituloPagina Ativação de areazul
 				br
 				br
 				center
-				-if(message)
+				if(message)
 					label#messages #{message}
 				br
 				br
 				table
 					tr
 						td(colspan="2")
-							label#textoFormulario Saldo 
+							label.textoFormulario Saldo
 					tr
 						td(colspan="2")
 							input(type="text"  id="saldo" name="saldo" maxlength="50" size="1"  style="background-color:  #e2e9ee; width: 99.5%;")
 					tr
 						td(colspan="2")
-							label#textoFormulario Créditos 
-							label#obrigatorios *
+							label.textoFormulario Créditos
+							label.obrigatorios *
 					tr
 						td(colspan="2")
 							select(id="credito" name="credito")
@@ -47,8 +42,8 @@ block content
 
 					tr
 						td(colspan="2")
-							label#textoFormulario Tipo de Veiculo 
-							label#obrigatorios *
+							label.textoFormulario Tipo de Veiculo
+							label.obrigatorios *
 					tr
 						td(colspan="2")
 							select(id="tipo_veiculo" name="tipo_veiculo")
@@ -58,8 +53,8 @@ block content
 
 					tr
 						td(colspan="2")
-							label#textoFormulario Placa do Veiculo 
-							label#obrigatorios *
+							label.textoFormulario Placa do Veiculo
+							label.obrigatorios *
 					tr
 						td(colspan="2")
 							input(id="placa" name="placa" type="text" maxlength="11" size="1" style="background-color:  #e2e9ee; width: 34px;")
@@ -68,7 +63,7 @@ block content
 					tr
 						td &nbsp;
 					tr
-						td 
-							label#obrigatorios (*) Campos obrigatórios
+						td
+							label.obrigatorios (*) Campos obrigatórios
 						td
 							button(id="buttonSave" name="buttonSave") Buscar
