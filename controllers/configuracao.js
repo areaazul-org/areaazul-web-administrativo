@@ -27,8 +27,6 @@ module.exports = function() {
     buscarConfiguracao: function(req, res) {
       Configuracao.buscar()
         .then(function(result) {
-          debug('buscarConfiguracao() success', req.flash('success'));
-          debug('buscarConfiguracao() danger', req.flash('danger'));
           res.render('configuracao/cadastrar', {
             configuracao: result,
             messages: {
