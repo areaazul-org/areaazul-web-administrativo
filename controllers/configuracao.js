@@ -6,6 +6,7 @@ module.exports = function() {
   return {
     alterar: function(req, res) {
       Configuracao.alterar({
+        cidade_id: req.body.cidade_id,
         valor_ativacao_reais: req.body.valor_ativacao_reais,
         tempo_tolerancia_minutos: req.body.tempo_tolerancia_minutos,
         franquia_minutos: req.body.franquia_minutos,
@@ -36,6 +37,10 @@ module.exports = function() {
               success: req.flash('success')
             }
           });
+        })
+        .catch(function(e) {
+          debug(e);
+          res.status(500).end();
         });
 
     },

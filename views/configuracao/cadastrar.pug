@@ -1,9 +1,24 @@
 extends ../layout
 
+block append head
+    link(rel='stylesheet' href='/css/lib/select2.min.css')
+    link(rel='stylesheet' href='/css/lib/select2-bootstrap.min.css')
+
 block content
     .container
         include ../alerts
-        form(name='form', role='form', action="/configuracao", method="POST")
+        form(name='form', role='form', action='/configuracao', method='POST')
+            .row.col-md-6.col-md-offset-3
+                .panel.panel-primary
+                    .panel-heading Cidade
+                    .panel-body
+                        .form-group
+                            label(for='campoCidade') Cidade
+                            select#campoCidade.form-control(name='cidade_id')
+                                option
+                                if configuracao && configuracao.cidade_id
+                                    option(value=configuracao.cidade_id selected=true)
+                                        = configuracao.cidade.nome + '/' + configuracao.cidade.estado.uf
             .row.col-md-6.col-md-offset-3
                 .panel.panel-primary
                     .panel-heading Valores
@@ -59,5 +74,10 @@ block content
             .row.col-md-6.col-md-offset-3
                 .form-group
                     .controls
-                        button.btn.btn-small.btn-primary.col-6(name='button1id') Salvar
-                        button.btn.btn-danger.pull-right.col-6(name='button2id') Cancelar
+                        button.btn.btn-small.btn-primary.col-6(name='buttonSalvar' type='Submit') Salvar
+                        button.btn.btn-danger.pull-right.col-6(name='buttonCancelar') Cancelar
+
+block append scripts
+    script(src='/js/lib/select2.full.min.js')
+    script(src='/js/lib/js.cookie.js')
+    script(src='/js/configuracao.js')
