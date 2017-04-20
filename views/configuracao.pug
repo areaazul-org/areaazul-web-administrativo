@@ -6,6 +6,8 @@ block append head
 
 block content
     .container
+        .page-header
+            h1 Configuração
         include alerts
         form(name='form', role='form', action='/configuracao', method='POST')
             .row.col-md-6.col-md-offset-3
