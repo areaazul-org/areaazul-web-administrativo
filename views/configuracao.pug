@@ -1,4 +1,4 @@
-extends ../layout
+extends layout
 
 block append head
     link(rel='stylesheet' href='/css/lib/select2.min.css')
@@ -6,7 +6,7 @@ block append head
 
 block content
     .container
-        include ../alerts
+        include alerts
         form(name='form', role='form', action='/configuracao', method='POST')
             .row.col-md-6.col-md-offset-3
                 .panel.panel-primary
@@ -26,7 +26,7 @@ block content
                         .form-group.col-lg-4
                             label Valor ativa&#231&#227o:
                             .input-group
-                                span.input-group-addon $
+                                span.input-group-addon R$
                                 input.form-control(type='text', placeholder='', value=configuracao.valor_ativacao_reais, name='valor_ativacao_reais')
                         .form-group.col-lg-8
                             | Valor padrão de uma ativação.
@@ -39,7 +39,7 @@ block content
                                 label Tempo toler&#226ncia:
                                 .input-group
                                     input.form-control(type='text', placeholder='',  value=configuracao.tempo_tolerancia_minutos, name='tempo_tolerancia_minutos')
-                                    span.input-group-addon min
+                                    span.input-group-addon minutos
                             .form-group.col-lg-8
                                 | Tempo em que o ve&#237culo estar&#225 em transi&#231&#227o do estado
                                 | de ativado para desativado.
@@ -49,7 +49,7 @@ block content
                                 label Franquia:
                                 .input-group
                                     input.form-control(type='text', placeholder='',  value=configuracao.franquia_minutos, name='franquia_minutos')
-                                    span.input-group-addon min
+                                    span.input-group-addon minutos
                             .form-group.col-lg-8
                                 | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
                                 | estabelecimento e comprar cr&#233ditos.
@@ -59,7 +59,7 @@ block content
                                 label Ciclo ativa&#231&#227o:
                                 .input-group
                                     input.form-control(type='text', placeholder='',  value=configuracao.ciclo_ativacao_minutos, name='ciclo_ativacao_minutos')
-                                    span.input-group-addon min
+                                    span.input-group-addon minutos
                             .form-group.col-lg-8
                                 | Tempo máximo de permanência permitida.
                         hr(size='10', width='100%')
@@ -68,7 +68,7 @@ block content
                                 label Ciclo fiscaliza&#231&#227o:
                                 .input-group
                                     input.form-control(type='text', placeholder='',  value=configuracao.ciclo_fiscalizacao_minutos, name='ciclo_fiscalizacao_minutos')
-                                    span.input-group-addon min
+                                    span.input-group-addon minutos
                             .form-group.col-lg-8
                                 | Tempo em que o ve&#237culo estar&#225 fiscalizado.
             .row.col-md-6.col-md-offset-3

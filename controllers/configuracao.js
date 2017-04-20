@@ -11,7 +11,7 @@ module.exports = function() {
         tempo_tolerancia_minutos: req.body.tempo_tolerancia_minutos,
         franquia_minutos: req.body.franquia_minutos,
         ciclo_ativacao_minutos: req.body.ciclo_ativacao_minutos,
-        ciclo_fiscalizacao_minutos: req.body.ciclo_fiscalizacao_minutos,
+        ciclo_fiscalizacao_minutos: req.body.ciclo_fiscalizacao_minutos
       })
         .then(function(configuracao) {
           console.log('configuracao');
@@ -24,7 +24,6 @@ module.exports = function() {
           res.redirect('/configuracao');
         })
     },
-
     buscarConfiguracao: function(req, res) {
       Configuracao.buscar()
         .then(function(result) {
@@ -42,8 +41,6 @@ module.exports = function() {
           debug(e);
           res.status(500).end();
         });
-
-    },
-
+    }
   };
 };
