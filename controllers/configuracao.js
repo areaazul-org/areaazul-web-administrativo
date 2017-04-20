@@ -14,21 +14,21 @@ module.exports = function() {
         ciclo_fiscalizacao_minutos: req.body.ciclo_fiscalizacao_minutos
       })
         .then(function(configuracao) {
-          console.log('configuracao');
+          debug('configuracao alterada', { configuracao: configuracao });
           req.flash('success', 'Configurações alteradas com sucesso!');
           res.redirect('/configuracao');
         })
         .catch(function(err) {
-          console.dir(err);
+          debug('erro alterando configuração', { err: err });
           req.flash('danger', 'Erro ao salvar!');
           res.redirect('/configuracao');
-        })
+        });
     },
     buscarConfiguracao: function(req, res) {
       Configuracao.buscar()
-        .then(function(result) {
+        .then(function(configuracao) {
           res.render('configuracao', {
-            configuracao: result,
+            configuracao: configuracao,
             messages: {
               info: req.flash('info'),
               danger: req.flash('danger'),
@@ -37,8 +37,8 @@ module.exports = function() {
             }
           });
         })
-        .catch(function(e) {
-          debug(e);
+        .catch(function(err) {
+          debug('erro buscando configuração', { err: err });
           res.status(500).end();
         });
     }
