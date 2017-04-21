@@ -1,5 +1,7 @@
 'use strict';
 
+const AreaAzul = require('areaazul');
+
 const express = require('express');
 const consign = require('consign');
 const path = require('path');
@@ -8,6 +10,8 @@ const logger = require('morgan');
 const bodyParser = require('body-parser');
 const errorHandler = require('errorhandler');
 const session = require('express-session');
+const KnexSessionStore = require('connect-session-knex')(session);
+const store = new KnexSessionStore({ knex: AreaAzul._internals.Bookshelf.knex });
 
 const app = express();
 const flash = require('connect-flash');
@@ -23,6 +27,11 @@ app.set('view engine', 'pug');
 
 const webSecret = process.env.AREAAZUL_WEB_SECRET || '4r344zu1';
 
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nDisallow: /');
+});
+
 app.use(favicon(__dirname + '/public/favicon.ico'));
 app.use(logger('dev'));
 app.use(bodyParser.json());
@@ -37,14 +46,15 @@ app.use(session({
   name: 'areaazul-web-adm',
   resave: true,
   saveUninitialized: true,
-  cookie: { maxAge: 60000 }
+  cookie: { maxAge: 60000 },
+  store: store
 }));
 app.use(flash());
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(expressValidator());
 
-// Modulos - Modelo - Controler - Rotas
+// Modulos - Modelo - Controller - Rotas
 consign()
   .include('controllers')
   .then('routes')
