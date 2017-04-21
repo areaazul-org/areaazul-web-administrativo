@@ -13,5 +13,8 @@
     "semi": 2,
     "no-template-curly-in-string": 2,
     "block-scoped-var": 2
+  },
+  "globals": {
+    "Cookies": false
   }
 }
