@@ -26,6 +26,12 @@ html
                     li: a(href='/configuracao') Configuração
                     li: a(href='/fiscalizacao/mapa') Fiscalização
                     li: a(href='/logout') Sair
+                    li.dropdown
+                        a.dropdown-toggle(href='#' data-toggle='dropdown' role='button' aria-haspopup='true' aria-expanded='false') Revenda
+                            span.caret
+                        ul.dropdown-menu
+                            li: a(href='/revendedor/creditos') Créditos
+
         div#espacoNavBar
 
         block content

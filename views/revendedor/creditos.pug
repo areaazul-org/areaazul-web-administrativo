@@ -1,0 +1,57 @@
+extends ../layout
+
+block append head
+    link(rel='stylesheet' href='/css/lib/select2.min.css')
+    link(rel='stylesheet' href='/css/lib/select2-bootstrap.min.css')
+
+block content
+    .container
+        include ../alerts
+        .page-header
+            h1 Venda de créditos para revenda
+        form(name='form', role='form', action='/configuracao', method='POST')
+            .row.col-md-6.col-md-offset-3
+                .panel.panel-primary
+                    .panel-heading Revendedor
+                    .panel-body
+                        .form-group
+                            label CPF:
+                            .input-group
+                                input.form-control(type='text', placeholder='CPF',  value=compra.creditos, name='cpf')
+                        .form-group
+                            label CNPJ:
+                            .input-group
+                                input.form-control(type='text', placeholder='CNPJ',  value=compra.creditos, name='cnpj')
+
+
+            .row.col-md-6.col-md-offset-3
+                .panel.panel-primary
+                    .panel-heading Créditos
+                    .panel-body
+                        .form-group
+                            label Quantidade de créditos:
+                            .input-group
+                                input.form-control(type='text', placeholder='Créditos',  value=compra.creditos, name='creditos')
+                                span.input-group-addon créditos
+
+            .row.col-md-6.col-md-offset-3
+                .panel.panel-primary
+                    .panel-heading Preço
+                    .panel-body
+                        .form-group.col-lg-4
+                            label Preço dos créditos:
+                            .input-group
+                                span.input-group-addon R$
+                                input.form-control(readonly=true type='text', placeholder='Preço', value=compra.preco, name='preco')
+                        .form-group.col-lg-8
+                            | Preço total dos créditos.
+            .row.col-md-6.col-md-offset-3
+                .form-group
+                    .controls
+                        button.btn.btn-small.btn-primary.col-6(name='buttonSalvar' type='Submit') Salvar
+                        button.btn.btn-danger.pull-right.col-6(name='buttonCancelar') Cancelar
+
+block append scripts
+    script(src='/js/lib/select2.full.min.js')
+    script(src='/js/lib/js.cookie.js')
+    script(src='/js/revenda/creditos.js')

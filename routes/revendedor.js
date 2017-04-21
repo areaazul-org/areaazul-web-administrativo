@@ -1,7 +1,20 @@
 module.exports = function(app) {
-  const revendedor = app.controllers.revendedor;
+  const AreaAzul = require('areaazul');
+  const Revendedor = AreaAzul.facade.Revendedor;
   const routesUtil = require('../routes/utils');
 
-  app.get('/revendedor/creditos', routesUtil.ensureAuthenticated, revendedor.creditos);
-  app.post('/revendedor/creditos', routesUtil.ensureAuthenticated, revendedor.salvarCreditos);
+  app.get('/revendedor/creditos', routesUtil.ensureAuthenticated, function(req, res) {
+    res.render('revendedor/creditos', { compra: {} });
+  });
+  app.post('/revendedor/creditos', routesUtil.ensureAuthenticated, function(req, res) {
+    Revendedor
+      .comprarCreditos(req.body)
+      .then(() => {
+        res.redirect('/revendedor/creditos');
+      })
+      .catch(e => {
+        AreaAzul.log.error('POST /revendedor/creditos error', { error: e });
+        res.status(500).end();
+      });
+  });
 };
