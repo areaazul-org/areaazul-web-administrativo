@@ -20,12 +20,12 @@ jQuery(document).ready(function() {
     $.ajax({
       url: $.areaazul.apiHost + '/fiscalizacao?minutos=' + minutos,
       type: 'GET',
-      dataType: 'json'})
+      dataType: 'json'
+    })
       .then(function(json) {
         let newMarkers = [];
         if (json.length > 0) {
           if (!$.areaazul.map) {
-            console.dir(json);
             $.areaazul.map = new google.maps.Map(
               document.getElementById('mapa'),
               {
@@ -48,11 +48,8 @@ jQuery(document).ready(function() {
           $.areaazul.markers = newMarkers;
         }
       })
-      .catch(function(xhr, status, errorThrown) {
-        console.log('Error: ' + errorThrown);
-        console.log('Status: ' + status);
-        console.dir(xhr);
-      });
+      // Swallow.catch(function(/*Xhr, status, errorThrown*/) {/*Swallow exception*/})
+    ;
   };
   google.maps.event.addDomListener(window, 'load', $.areaazul.updateMarkers);
   $.areaazul.minutosRef
