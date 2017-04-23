@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-var debug = require('debug')('areaazul');
-var app = require('../app');
+const debug = require('debug')('areaazul');
+const app = require('../app');
 
 app.set('port', process.env.AREAAZUL_WEB_ADM_PORT || 18320);
+app.set('host', process.env.AREAAZUL_WEB_ADM_HOST || 'localhost');
 
-var server = app.listen(app.get('port'), 'localhost', function() {
+const server = app.listen(app.get('port'), app.get('host'), function() {
   debug('Express server listening on port ' + server.address().port);
 });
