@@ -3,6 +3,7 @@ extends layout
 block content
 
     div.container
+        include alerts
         .col-md-6.col-md-offset-3.col-sm-12
             section.panel.panel-default
                 .panel-heading Login
@@ -12,10 +13,10 @@ block content
                             img.col-md-12(src='/images/areaazul.png' alt='')
                         .form-group.col-lg-6.col-md-12
                             label(for='login') Usuário
-                            input#login.form-control(type='text' placeholder='usuário')
+                            input#login.form-control(type='text' placeholder='usuário' name='login')
                         .form-group.col-lg-6.col-md-12
                             label(for='senha') Senha
-                            input#senha.form-control(type='password' placeholder='senha')
+                            input#senha.form-control(type='password' placeholder='senha' name='senha')
                         button.btn.btn-primary.btn-lg.btn-block Entrar
         .row
             .col-md-6.col-md-offset-3.col-sm-12.text-center
