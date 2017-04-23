@@ -5,7 +5,14 @@ module.exports = function(app) {
 
 
   app.get('/login', function(req, res) {
-    res.render('login');
+    res.render('login', {
+      messages: {
+        info: req.flash('info'),
+        danger: req.flash('danger'),
+        warning: req.flash('warning'),
+        success: req.flash('success')
+      }
+    });
   });
 
 
