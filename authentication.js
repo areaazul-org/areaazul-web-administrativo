@@ -25,10 +25,9 @@ module.exports = function(passport) {
     {
       usernameField: 'login',
       passwordField: 'senha',
-      passReqToCallback: true,
       session: true
     },
-    function(req, username, password, done) {
+    function(username, password, done) {
       UsuarioAdministrativo
         .autentico(username, password)
         .then(function(user) {
