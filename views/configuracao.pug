@@ -10,18 +10,30 @@ block content
             h1 Configuração
         include alerts
         form(name='form', role='form', action='/configuracao', method='POST')
-            .row.col-md-6.col-md-offset-3
+            .row.col-md-6.col-md-offset-3.col-sm-12
                 .panel.panel-primary
                     .panel-heading Cidade
                     .panel-body
-                        .form-group
+                        .form-group.col-sm-12
                             label(for='campoCidade') Cidade
                             select#campoCidade.form-control(name='cidade_id')
                                 option
                                 if configuracao && configuracao.cidade_id
                                     option(value=configuracao.cidade_id selected=true)
                                         = configuracao.cidade.nome + '/' + configuracao.cidade.estado.uf
-            .row.col-md-6.col-md-offset-3
+                        .form-group.col-sm-12.col-md-6
+                            label(for='latitude') Latitude
+                            .input-group
+                                input#latitude.form-control(type='text' placeholder='latitude'
+                                    value=configuracao.parametros.mapa.latitude
+                                    name='parametros.mapa.latitude')
+                        .form-group.col-sm-12.col-md-6
+                            label(for='longitude') Longitude
+                            .input-group
+                                input#longitude.form-control(type='text' placeholder='longitude'
+                                value=configuracao.parametros.mapa.longitude
+                                name='parametros.mapa.longitude')
+            .row.col-md-6.col-md-offset-3.col-sm-12
                 .panel.panel-primary
                     .panel-heading Valores
                     .panel-body
@@ -32,7 +44,7 @@ block content
                                 input.form-control(type='text', placeholder='', value=configuracao.valor_ativacao_reais, name='valor_ativacao_reais')
                         .form-group.col-lg-8
                             | Valor padrão de uma ativação.
-            .row.col-md-6.col-md-offset-3
+            .row.col-md-6.col-md-offset-3.col-sm-12
                 .panel.panel-primary
                     .panel-heading Tempos
                     .panel-body
@@ -43,8 +55,7 @@ block content
                                     input.form-control(type='text', placeholder='',  value=configuracao.tempo_tolerancia_minutos, name='tempo_tolerancia_minutos')
                                     span.input-group-addon minutos
                             .form-group.col-lg-8
-                                | Tempo em que o ve&#237culo estar&#225 em transi&#231&#227o do estado
-                                | de ativado para desativado.
+                                | Tempo para o veículo desocupar a vaga após Área Azul expirada ou desativada.
                         hr(size='10', width='100%')
                         .row
                             .form-group.col-lg-4
@@ -72,7 +83,8 @@ block content
                                     input.form-control(type='text', placeholder='',  value=configuracao.ciclo_fiscalizacao_minutos, name='ciclo_fiscalizacao_minutos')
                                     span.input-group-addon minutos
                             .form-group.col-lg-8
-                                | Tempo em que o ve&#237culo estar&#225 fiscalizado.
+                                | Tempo em que o ve&#237culo estar&#225 fiscalizado. Se a fiscalização não for
+                                | renovada dentro deste período considera-se que o veículo deixou a vaga.
             .row.col-md-6.col-md-offset-3
                 .form-group
                     .controls
