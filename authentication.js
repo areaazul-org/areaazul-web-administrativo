@@ -1,9 +1,9 @@
 'use strict';
 
-var AreaAzul = require('areaazul');
-var UsuarioAdministrativo = AreaAzul.facade.UsuarioAdministrativo;
-var BusinessException = AreaAzul.BusinessException;
-var LocalStrategy = require('passport-local').Strategy;
+const AreaAzul = require('areaazul');
+const UsuarioAdministrativo = AreaAzul.facade.UsuarioAdministrativo;
+const BusinessException = AreaAzul.BusinessException;
+const LocalStrategy = require('passport-local').Strategy;
 
 module.exports = function(passport) {
   passport.serializeUser(function(user, done) {
@@ -26,7 +26,7 @@ module.exports = function(passport) {
       usernameField: 'login',
       passwordField: 'senha',
       passReqToCallback: true,
-      session: true,
+      session: true
     },
     function(req, username, password, done) {
       UsuarioAdministrativo
@@ -35,12 +35,8 @@ module.exports = function(passport) {
           if (!user) { return done(null, false); }
           return done(null, user);
         })
-        .catch(function(err) {
-          if (err instanceof BusinessException) {
-            return done(null, false);
-          }
-          return done(err);
-        });
+        .catch(BusinessException, () => done(null, false))
+        .catch(err => done(err));
     }
   ));
 };

@@ -3,10 +3,21 @@ extends ../layout
 block content
 
     div.container
-        form(action='/login', method='POST', role='login')
-            input.form-control.input-lg(type='text', placeholder='usuario', name='login')
-            input.form-control.input-lg(type='password', name='senha')
-            span.pwstrength_viewport_progress
-            button.btn.btn-primary.btn-lg.btn-block Entrar
+        .col-md-6.col-md-offset-3.col-sm-12
+            section.panel.panel-default
+                .panel-heading Login
+                .panel-body
+                    form(action='/login' method='POST' role='login')
+                        .center-block
+                            img.col-md-12(src='/images/areaazul.png' alt='')
+                        .form-group.col-lg-6.col-md-12
+                            label(for='login') Usuário
+                            input#login.form-control(type='text' placeholder='usuário')
+                        .form-group.col-lg-6.col-md-12
+                            label(for='senha') Senha
+                            input#senha.form-control(type='password' placeholder='senha')
+                        button.btn.btn-primary.btn-lg.btn-block Entrar
         .row
-            small: a(href='#' title='Esqueci minha senha') &nbsp;Esqueci minha Senha
+            .col-md-6.col-md-offset-3.col-sm-12.text-center
+                small: a(href='#' title='Esqueci minha senha') Esqueci minha senha
+
