@@ -30,10 +30,6 @@ module.exports.funcionario = function(req, res) {
   res.render('menu/menu_funcionario');
 };
 
-module.exports.configuracao = function(req, res) {
-  res.render('menu/menu_configuracao');
-};
-
 module.exports.menuprincipal = function(req, res) {
   res.render('menu/menu_principal');
 };
