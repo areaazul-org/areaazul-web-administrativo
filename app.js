@@ -46,7 +46,9 @@ app.use(session({
   name: 'areaazul-web-adm',
   resave: true,
   saveUninitialized: true,
-  cookie: { maxAge: 60000 },
+  cookie: {
+    maxAge: 60 * 60 * 1000 // 60 minutos
+  },
   store: store
 }));
 app.use(flash());
