@@ -1,41 +1,20 @@
 /* globals jQuery: false, $: false, _: false, document: false, google: false,
  window: false */
 
-function mediana(collection, attribute) {
-  return (Number(_.max(collection, attribute)[ attribute ]) +
-    Number(_.min(collection, attribute)[ attribute ])) / 2;
-}
-
 jQuery(document).ready(function() {
   $.areaazul = {};
   $.areaazul.markers = [];
   $.areaazul.map = undefined;
-  $.areaazul.minutosRef = $('input[name=minutos]');
   $.areaazul.apiHost = Cookies.get('api-endpoint');
   $.areaazul.updateMarkers = function() {
-    let minutos = Number($.areaazul.minutosRef.val());
-    if (minutos <= 0) {
-      return;
-    }
     $.ajax({
-      url: $.areaazul.apiHost + '/fiscalizacao?minutos=' + minutos,
+      url: $.areaazul.apiHost + '/fiscalizacao',
       type: 'GET',
       dataType: 'json'
     })
       .then(function(json) {
         let newMarkers = [];
         if (json.length > 0) {
-          if (!$.areaazul.map) {
-            $.areaazul.map = new google.maps.Map(
-              document.getElementById('mapa'),
-              {
-                center: {
-                  lat: mediana(json, 'latitude'),
-                  lng: mediana(json, 'longitude')
-                },
-                zoom: 10
-              });
-          }
           _.forEach(json, function(m) {
             let mc = new google.maps.LatLng(m.latitude, m.longitude);
             let ma = new google.maps.Marker({
@@ -47,16 +26,22 @@ jQuery(document).ready(function() {
           });
           $.areaazul.markers = newMarkers;
         }
+        window.setTimeout($.areaazul.updateMarkers, 2000);
       })
       // Swallow.catch(function(/*Xhr, status, errorThrown*/) {/*Swallow exception*/})
     ;
   };
-  google.maps.event.addDomListener(window, 'load', $.areaazul.updateMarkers);
-  $.areaazul.minutosRef
-    .TouchSpin({
-      min: 1,
-      max: 1440,
-      suffix: 'minutos'
-    })
-    .change($.areaazul.updateMarkers);
+  $.getJSON(`${$.areaazul.apiHost}/configuracao`, function(configuracao) {
+    $.areaazul.configuracao = configuracao;
+    $.areaazul.map = new google.maps.Map(
+      document.getElementById('mapa'),
+      {
+        center: {
+          lat: Number($.areaazul.configuracao.parametros.mapa.latitude),
+          lng: Number($.areaazul.configuracao.parametros.mapa.longitude)
+        },
+        zoom: Number($.areaazul.configuracao.parametros.mapa.zoom)
+      });
+    window.setTimeout($.areaazul.updateMarkers, 2000);
+  });
 });
