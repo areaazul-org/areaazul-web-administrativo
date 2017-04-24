@@ -1,21 +1,10 @@
 extends ../layout
 
 block content
-	table#tabelatitulopagina
-		tr
-			td
-				table
-					tr
-						td &nbsp;
-					trs
-						td
-							label#tituloPagina Menu
-	table#tabelatitulopagina
-		tr
-			td
-				div#menu8
-					ul
-						li
-							a(href="/menu_principal" title="Cadastros Básicos") Cadastros Básicos
-						li
-							a(href="/menu_administrativo" title="Administrativo") Administrativo
+    .container
+        include ../alerts
+        ul
+            li
+                a(href="/menu_principal" title="Cadastros Básicos") Cadastros Básicos
+            li
+                a(href="/menu_administrativo" title="Administrativo") Administrativo

@@ -1,5 +1,12 @@
 module.exports.index = function(req, res) {
-  res.render('menu/index');
+  res.render('menu/index', {
+    messages: {
+      info: req.flash('info'),
+      danger: req.flash('danger'),
+      warning: req.flash('warning'),
+      success: req.flash('success')
+    }
+  });
 };
 
 module.exports.usuario = function(req, res) {
