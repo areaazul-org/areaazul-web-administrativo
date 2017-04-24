@@ -17,7 +17,8 @@ module.exports = function(app) {
       parametros: {
         mapa: {
           latitude: req.body['parametros.mapa.latitude'],
-          longitude: req.body['parametros.mapa.longitude']
+          longitude: req.body['parametros.mapa.longitude'],
+          zoom: req.body['parametros.mapa.zoom']
         }
       }
     })
