@@ -11,25 +11,11 @@ block content
   div#mapa
 
   div.container-fluid
-    .col-md-4
-      div
-        .list-group
-          if lista["ativo"]
-            each veiculo in lista["ativo"]
-              a.list-group-item.list-group-item-success(href="#")
-                h4.list-group-item-heading-active #{veiculo.placa}
-                p.list-group-item-text #{veiculo.modelo}
-          if lista["expirando"]
-            each veiculo in lista["expirando"]
-              a.list-group-item.list-group-item-warning(href="#")
-                h4.list-group-item-heading-active #{veiculo.placa}
-                p.list-group-item-text #{veiculo.modelo}
-          if lista["expirou"]
-            each veiculo in lista["expirou"]
-              a.list-group-item.list-group-item-danger(href="#")
-                h4.list-group-item-heading-active #{veiculo.placa}
-                p.list-group-item-text #{veiculo.modelo}
-
+    .row.col-md-6.col-md-offset-3.col-sm-12
+      .panel.panel-primary
+        .panel-heading Ativações ainda não fiscalizadas
+        .panel-body
+          ul#ativacoesNaoFiscalizadas
 
 block append scripts
   script(src='https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAlhH5j780g-YIgEjF9f7nC9WM-EyGRI')
