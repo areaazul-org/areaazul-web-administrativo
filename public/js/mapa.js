@@ -50,7 +50,7 @@ jQuery(document).ready(function() {
           let mc = new google.maps.LatLng(f.latitude, f.longitude);
           let ma = new google.maps.Marker({
             position: mc,
-            title: f.placa,
+            label: f.placa,
             icon: icon
           });
           ma.setMap($.areaazul.map);
