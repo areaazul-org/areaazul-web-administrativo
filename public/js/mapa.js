@@ -24,8 +24,7 @@ jQuery(document).ready(function() {
         _fiscalizacoes.forEach(function(f) {
           fiscalizacoes.set(f.placa, f);
           if (ativacoes.has(f.placa)) {
-            let ff = fiscalizacoes.get(f.placa);
-            ff.ativacao = ativacoes.get(f.placa);
+            fiscalizacoes.get(f.placa).ativacao = ativacoes.get(f.placa);
             ativacoes.delete(f.placa);
           }
         });
@@ -36,12 +35,20 @@ jQuery(document).ready(function() {
           $ativacoesNaoFiscalizadas.append('<li>Placa ' + a.placa + '</li>');
         });
         $.areaazul.markers.forEach(function(marker) {
-          if (!fiscalizacoes.has(marker.placa)) {
+          if (!fiscalizacoes.has(marker.fiscalizacao.placa)) {
             marker.marker.setMap(null);
-            $.areaazul.markers.delete(marker.placa);
+            $.areaazul.markers.delete(marker.fiscalizacao.placa);
           } else {
-            marker.fiscalizacao = fiscalizacoes.get(marker.placa);
-            fiscalizacoes.delete(marker.placa);
+            let f = fiscalizacoes.get(marker.fiscalizacao.placa);
+            if (marker.fiscalizacao.ativacao && f.ativacao || !marker.fiscalizacao.ativacao && !f.ativacao) {
+              // Manteve estado, apenas atualiza com a última fiscalizacao
+              marker.fiscalizacao = fiscalizacoes.get(marker.fiscalizacao.placa);
+              fiscalizacoes.delete(marker.fiscalizacao.placa);
+              return;
+            }
+            // Mudou estado, apaga marcador corrente
+            marker.marker.setMap(null);
+            $.areaazul.markers.delete(marker.fiscalizacao.placa);
           }
         });
         fiscalizacoes.forEach(function(f) {
