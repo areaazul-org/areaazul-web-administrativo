@@ -1,16 +1,21 @@
-/* globals jQuery: false, $: false, _: false, document: false, google: false,
+/* globals jQuery: false, $: false, Map: false, document: false, google: false,
  window: false */
 'use strict';
 
 jQuery(document).ready(function() {
   const $ativacoesNaoFiscalizadas = $('#ativacoesNaoFiscalizadas');
   $.areaazul = {};
-  $.areaazul.markers = new Map();
+  $.areaazul.marcadores = {
+    ativados: new Map(),
+    naoAtivados:  new Map()
+  };
   $.areaazul.map = undefined;
   $.areaazul.apiHost = Cookies.get('api-endpoint');
+
   $.areaazul.updateMarkers = function() {
     let ativacoes = new Map();
-    let fiscalizacoes = new Map();
+    let fiscalizacoesAtivadas = new Map();
+    let fiscalizacoesNaoAtivadas = new Map();
     $.getJSON($.areaazul.apiHost + '/ativacao')
       .then(function(_ativacoes) {
         _ativacoes.forEach(function(ativacao) {
@@ -22,10 +27,12 @@ jQuery(document).ready(function() {
       })
       .then(function(_fiscalizacoes) {
         _fiscalizacoes.forEach(function(f) {
-          fiscalizacoes.set(f.placa, f);
           if (ativacoes.has(f.placa)) {
-            fiscalizacoes.get(f.placa).ativacao = ativacoes.get(f.placa);
+            f.ativacao = ativacoes.get(f.placa);
+            fiscalizacoesAtivadas.set(f.placa, f);
             ativacoes.delete(f.placa);
+          } else {
+            fiscalizacoesNaoAtivadas.set(f.placa, f);
           }
         });
       })
@@ -34,34 +41,34 @@ jQuery(document).ready(function() {
         ativacoes.forEach(function(a) {
           $ativacoesNaoFiscalizadas.append('<li>Placa ' + a.placa + '</li>');
         });
-        $.areaazul.markers.forEach(function(marker) {
-          if (!fiscalizacoes.has(marker.fiscalizacao.placa)) {
-            marker.marker.setMap(null);
-            $.areaazul.markers.delete(marker.fiscalizacao.placa);
-          } else {
-            let f = fiscalizacoes.get(marker.fiscalizacao.placa);
-            if (marker.fiscalizacao.ativacao && f.ativacao || !marker.fiscalizacao.ativacao && !f.ativacao) {
-              // Manteve estado, apenas atualiza com a última fiscalizacao
-              marker.fiscalizacao = fiscalizacoes.get(marker.fiscalizacao.placa);
-              fiscalizacoes.delete(marker.fiscalizacao.placa);
-              return;
+        function removerMarcadores(marcadores, fiscalizacoes) {
+          marcadores.forEach(function(m) {
+            if (!fiscalizacoes.has(m.fiscalizacao.placa)) {
+              m.marker.setMap(null);
+              marcadores.delete(m.fiscalizacao.placa);
             }
-            // Mudou estado, apaga marcador corrente
-            marker.marker.setMap(null);
-            $.areaazul.markers.delete(marker.fiscalizacao.placa);
-          }
-        });
-        fiscalizacoes.forEach(function(f) {
-          let icon = f.ativacao ? '/images/marcador-verde.png' : '/images/marcador-vermelho.png';
+          });
+        }
+        removerMarcadores($.areaazul.marcadores.ativados, fiscalizacoesAtivadas);
+        removerMarcadores($.areaazul.marcadores.naoAtivados, fiscalizacoesNaoAtivadas);
 
-          let mc = new google.maps.LatLng(f.latitude, f.longitude);
+        function adicionarMarcador(fiscalizacao, map, icon) {
+          if (map.has(fiscalizacao.placa)) {
+            return;
+          }
           let ma = new google.maps.Marker({
-            position: mc,
-            label: f.placa,
+            position: new google.maps.LatLng(fiscalizacao.latitude, fiscalizacao.longitude),
+            label: fiscalizacao.placa,
             icon: icon
           });
           ma.setMap($.areaazul.map);
-          $.areaazul.markers.set(f.placa, { marker: ma, fiscalizacao: f });
+          map.set(fiscalizacao.placa, { marker: ma, fiscalizacao: fiscalizacao });
+        }
+        fiscalizacoesAtivadas.forEach(function(f) {
+          adicionarMarcador(f, $.areaazul.marcadores.ativados, '/images/marcador-verde.png');
+        });
+        fiscalizacoesNaoAtivadas.forEach(function(f) {
+          adicionarMarcador(f, $.areaazul.marcadores.naoAtivados, '/images/marcador-vermelho.png');
         });
         window.setTimeout($.areaazul.updateMarkers, 2000);
       });
