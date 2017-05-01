@@ -67,40 +67,40 @@ block content
                 .panel.panel-primary
                     .panel-heading Tempos
                     .panel-body
-                        .form-group.col-lg-4
+                        .form-group.col-md-4.col-sm-12
                             label Tempo toler&#226ncia:
                             .input-group
                                 input.form-control(type='text', placeholder='',  value=configuracao.tempo_tolerancia_minutos, name='tempo_tolerancia_minutos')
                                 span.input-group-addon minutos
-                        .form-group.col-lg-8
+                        .form-group.col-md-8.col-sm-12
                             | Tempo para o veículo desocupar a vaga após Área Azul expirada ou desativada.
-                        hr(size='10', width='100%')
-                        .form-group.col-lg-4
+                        .clearfix
+                        .form-group.col-md-4.col-sm-12
                             label Franquia:
                             .input-group
                                 input.form-control(type='text', placeholder='',  value=configuracao.franquia_minutos, name='franquia_minutos')
                                 span.input-group-addon minutos
-                        .form-group.col-lg-8
+                        .form-group.col-md-8.col-sm-12
                             | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
                             | estabelecimento e comprar cr&#233ditos.
-                        hr(size='10', width='100%')
-                        .form-group.col-lg-4
+                        .clearfix
+                        .form-group.col-md-4.col-sm-12
                             label Ciclo ativa&#231&#227o:
                             .input-group
                                 input.form-control(type='text', placeholder='',  value=configuracao.ciclo_ativacao_minutos, name='ciclo_ativacao_minutos')
                                 span.input-group-addon minutos
-                        .form-group.col-lg-8
+                        .form-group.col-md-8.col-sm-12
                             | Tempo máximo de permanência permitida.
-                        hr(size='10', width='100%')
-                        .form-group.col-lg-4
+                        .clearfix
+                        .form-group.col-md-4.col-sm-12
                             label Ciclo fiscaliza&#231&#227o:
                             .input-group
                                 input.form-control(type='text', placeholder='',  value=configuracao.ciclo_fiscalizacao_minutos, name='ciclo_fiscalizacao_minutos')
                                 span.input-group-addon minutos
-                        .form-group.col-lg-8
+                        .form-group.col-md-8.col-sm-12
                             | Tempo em que o ve&#237culo estar&#225 fiscalizado. Se a fiscalização não for
                             | renovada dentro deste período considera-se que o veículo deixou a vaga.
-            .row.col-md-6.col-md-offset-3.col-sm-12
+            .row
                 .form-group.text-center
                     button#buttonSalvar.btn.btn-success.btn-lg(type='Submit')
                         span.glyphicon.glyphicon-ok
