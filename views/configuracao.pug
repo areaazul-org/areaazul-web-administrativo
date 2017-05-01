@@ -10,7 +10,7 @@ block content
             h1 Configuração
         include alerts
         form(name='form', role='form', action='/configuracao', method='POST')
-            .row.col-md-6.col-md-offset-3.col-sm-12
+            .col-md-6.col-sm-12
                 .panel.panel-primary
                     .panel-heading Cidade
                     .panel-body
@@ -21,26 +21,38 @@ block content
                                 if configuracao && configuracao.cidade_id
                                     option(value=configuracao.cidade_id selected=true)
                                         = configuracao.cidade.nome + '/' + configuracao.cidade.estado.uf
-                        .form-group.col-sm-12.col-md-4
+                        .form-group.col-xs-12.col-sm-4
                             label(for='latitude') Latitude
                             .input-group
                                 input#latitude.form-control(type='text' placeholder='latitude'
                                     value=configuracao.parametros.mapa.latitude
                                     name='parametros.mapa.latitude')
-                        .form-group.col-sm-12.col-md-4
+                        .form-group.col-xs-12.col-sm-4
                             label(for='longitude') Longitude
                             .input-group
                                 input#longitude.form-control(type='text' placeholder='longitude'
                                 value=configuracao.parametros.mapa.longitude
                                 name='parametros.mapa.longitude')
-                        .form-group.col-sm-12.col-md-4
+                        .form-group.col-xs-12.col-sm-4
                             label(for='zoom') Zoom
                             .input-group
                                 input#zoom.form-control(type='text' placeholder='zoom'
                                 value=configuracao.parametros.mapa.zoom
                                 name='parametros.mapa.zoom')
-
-            .row.col-md-6.col-md-offset-3.col-sm-12
+            .col-md-6.col-sm-12
+                .panel.panel-primary
+                    .panel-heading Fuso Horário
+                    .panel-body
+                        .form-group.col-lg-12
+                            label(for='campoFuso') Fuso
+                            select#campoFuso.form-control(name='parametros.fuso_horario')
+                                for fuso_horario in configuracao.parametros.fusos_horarios
+                                    option(
+                                        value=fuso_horario
+                                        selected=configuracao.parametros.fuso_horario == fuso_horario)
+                                            = fuso_horario
+            .clearfix.hidden-sm
+            .col-md-6.col-sm-12
                 .panel.panel-primary
                     .panel-heading Valores
                     .panel-body
@@ -51,52 +63,48 @@ block content
                                 input.form-control(type='text', placeholder='', value=configuracao.valor_ativacao_reais, name='valor_ativacao_reais')
                         .form-group.col-lg-8
                             | Valor padrão de uma ativação.
-            .row.col-md-6.col-md-offset-3.col-sm-12
+            .col-md-6.col-sm-12
                 .panel.panel-primary
                     .panel-heading Tempos
                     .panel-body
-                        .row
-                            .form-group.col-lg-4
-                                label Tempo toler&#226ncia:
-                                .input-group
-                                    input.form-control(type='text', placeholder='',  value=configuracao.tempo_tolerancia_minutos, name='tempo_tolerancia_minutos')
-                                    span.input-group-addon minutos
-                            .form-group.col-lg-8
-                                | Tempo para o veículo desocupar a vaga após Área Azul expirada ou desativada.
+                        .form-group.col-lg-4
+                            label Tempo toler&#226ncia:
+                            .input-group
+                                input.form-control(type='text', placeholder='',  value=configuracao.tempo_tolerancia_minutos, name='tempo_tolerancia_minutos')
+                                span.input-group-addon minutos
+                        .form-group.col-lg-8
+                            | Tempo para o veículo desocupar a vaga após Área Azul expirada ou desativada.
                         hr(size='10', width='100%')
-                        .row
-                            .form-group.col-lg-4
-                                label Franquia:
-                                .input-group
-                                    input.form-control(type='text', placeholder='',  value=configuracao.franquia_minutos, name='franquia_minutos')
-                                    span.input-group-addon minutos
-                            .form-group.col-lg-8
-                                | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
-                                | estabelecimento e comprar cr&#233ditos.
+                        .form-group.col-lg-4
+                            label Franquia:
+                            .input-group
+                                input.form-control(type='text', placeholder='',  value=configuracao.franquia_minutos, name='franquia_minutos')
+                                span.input-group-addon minutos
+                        .form-group.col-lg-8
+                            | Tempo em que o propriet&#225rio do ve&#237culo ter&#225 para ir &#224 algum
+                            | estabelecimento e comprar cr&#233ditos.
                         hr(size='10', width='100%')
-                        .row
-                            .form-group.col-lg-4
-                                label Ciclo ativa&#231&#227o:
-                                .input-group
-                                    input.form-control(type='text', placeholder='',  value=configuracao.ciclo_ativacao_minutos, name='ciclo_ativacao_minutos')
-                                    span.input-group-addon minutos
-                            .form-group.col-lg-8
-                                | Tempo máximo de permanência permitida.
+                        .form-group.col-lg-4
+                            label Ciclo ativa&#231&#227o:
+                            .input-group
+                                input.form-control(type='text', placeholder='',  value=configuracao.ciclo_ativacao_minutos, name='ciclo_ativacao_minutos')
+                                span.input-group-addon minutos
+                        .form-group.col-lg-8
+                            | Tempo máximo de permanência permitida.
                         hr(size='10', width='100%')
-                        .row
-                            .form-group.col-lg-4
-                                label Ciclo fiscaliza&#231&#227o:
-                                .input-group
-                                    input.form-control(type='text', placeholder='',  value=configuracao.ciclo_fiscalizacao_minutos, name='ciclo_fiscalizacao_minutos')
-                                    span.input-group-addon minutos
-                            .form-group.col-lg-8
-                                | Tempo em que o ve&#237culo estar&#225 fiscalizado. Se a fiscalização não for
-                                | renovada dentro deste período considera-se que o veículo deixou a vaga.
-            .row.col-md-6.col-md-offset-3
-                .form-group
-                    .controls
-                        button.btn.btn-small.btn-primary.col-6(name='buttonSalvar' type='Submit') Salvar
-                        button.btn.btn-danger.pull-right.col-6(name='buttonCancelar') Cancelar
+                        .form-group.col-lg-4
+                            label Ciclo fiscaliza&#231&#227o:
+                            .input-group
+                                input.form-control(type='text', placeholder='',  value=configuracao.ciclo_fiscalizacao_minutos, name='ciclo_fiscalizacao_minutos')
+                                span.input-group-addon minutos
+                        .form-group.col-lg-8
+                            | Tempo em que o ve&#237culo estar&#225 fiscalizado. Se a fiscalização não for
+                            | renovada dentro deste período considera-se que o veículo deixou a vaga.
+            .row.col-md-6.col-md-offset-3.col-sm-12
+                .form-group.text-center
+                    button#buttonSalvar.btn.btn-success.btn-lg(type='Submit')
+                        span.glyphicon.glyphicon-ok
+                        | Salvar
 
 block append scripts
     script(src='/js/lib/select2.full.min.js')

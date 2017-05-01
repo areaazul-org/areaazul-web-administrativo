@@ -15,6 +15,7 @@ module.exports = function(app) {
       ciclo_ativacao_minutos: req.body.ciclo_ativacao_minutos,
       ciclo_fiscalizacao_minutos: req.body.ciclo_fiscalizacao_minutos,
       parametros: {
+        fuso_horario: req.body['parametros.fuso_horario'],
         mapa: {
           latitude: req.body['parametros.mapa.latitude'],
           longitude: req.body['parametros.mapa.longitude'],
