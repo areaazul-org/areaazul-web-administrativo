@@ -1,6 +1,6 @@
 'use strict';
 
-const AreaAzul = require('areaazul');
+const AreaAzul = require('@areaazul/api');
 
 const express = require('express');
 const consign = require('consign');

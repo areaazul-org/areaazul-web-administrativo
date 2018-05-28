@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = function() {
-  const AreaAzul = require('areaazul');
+  const AreaAzul = require('@areaazul/api');
   const Veiculo = AreaAzul.facade.Veiculo;
   const Ativacoes = AreaAzul.facade.Ativacao;
 

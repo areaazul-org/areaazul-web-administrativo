@@ -1,5 +1,5 @@
 module.exports = function(app) {
-  const AreaAzul = require('areaazul');
+  const AreaAzul = require('@areaazul/api');
   const Revendedor = AreaAzul.facade.Revendedor;
 
   return {

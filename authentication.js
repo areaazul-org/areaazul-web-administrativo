@@ -1,6 +1,6 @@
 'use strict';
 
-const AreaAzul = require('areaazul');
+const AreaAzul = require('@areaazul/api');
 const UsuarioAdministrativo = AreaAzul.facade.UsuarioAdministrativo;
 const BusinessException = AreaAzul.BusinessException;
 const LocalStrategy = require('passport-local').Strategy;

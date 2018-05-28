@@ -1,6 +1,6 @@
 module.exports = function(app) {
   const debug = require('debug')('areaazul:routes:configuracao');
-  const AreaAzul = require('areaazul');
+  const AreaAzul = require('@areaazul/api');
   const Configuracao = AreaAzul.facade.Configuracao;
   const RoutesUtil = require('../routes/utils');
 

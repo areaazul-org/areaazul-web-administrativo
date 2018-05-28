@@ -1,5 +1,5 @@
 const debug = require('debug')('areaazul:controllers:usuario');
-const AreaAzul = require('areaazul');
+const AreaAzul = require('@areaazul/api');
 const Usuario = AreaAzul.facade.Usuario;
 const PessoaFisica = AreaAzul.facade.PessoaFisica;
 

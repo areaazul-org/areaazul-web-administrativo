@@ -1,6 +1,6 @@
 module.exports = function(app) {
 
-  var AreaAzul = require('areaazul'),
+  var AreaAzul = require('@areaazul/api'),
     Estado = AreaAzul.facade.Estado;
 
   var estadoController = {

@@ -1,6 +1,6 @@
 module.exports = function(app) {
 
-  const AreaAzul = require('areaazul');
+  const AreaAzul = require('@areaazul/api');
   const Fiscal = AreaAzul.facade.Fiscal;
   app.locals.moment = require('moment');
 

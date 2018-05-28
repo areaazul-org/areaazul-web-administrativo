@@ -1,5 +1,5 @@
 const debug = require('debug')('areaazul:controllers:veiculo');
-const AreaAzul = require('areaazul');
+const AreaAzul = require('@areaazul/api');
 const Veiculo = AreaAzul.facade.Veiculo;
 const Estado = AreaAzul.facade.Estado;
 
